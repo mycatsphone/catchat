@@ -284,14 +284,216 @@ body.fullscreen-fallback{overflow:hidden}
  .slackmoji-toolbar{flex-direction:column}.slackmoji-toolbar small{text-align:left}
 }
 
+/* ===== NEW FEATURES & POLISH ===== */
+.mention{background:rgba(181,140,255,.22);color:#e8d4ff;padding:1px 5px;border-radius:5px;font-weight:600}
+.mention.me{background:rgba(255,169,210,.28);color:#ffd6ec;animation:mentionPulse 1.4s ease}
+@keyframes mentionPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,169,210,.4)}40%{box-shadow:0 0 0 6px rgba(255,169,210,0)}}
+
+/* Extra glow & depth */
+#app{
+  box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,
+             0 40px 120px -40px rgba(0,0,0,.9),
+             0 0 80px -30px rgba(181,140,255,.18),
+             0 0 60px -20px rgba(255,159,207,.12) !important;
+}
+header{
+  box-shadow:0 1px 0 rgba(255,255,255,.06),0 12px 40px -24px rgba(0,0,0,.5);
+}
+.crow:focus-within{
+  box-shadow:0 0 0 3px rgba(181,140,255,.18),0 0 30px -8px rgba(181,140,255,.35),0 12px 40px -24px #000 !important;
+  border-color:rgba(200,160,255,.55) !important;
+}
+.row.me .bub{
+  box-shadow:0 8px 28px -12px rgba(255,154,213,.55),0 0 20px -10px rgba(192,154,255,.35) !important;
+}
+.ico:hover,.send:hover{
+  box-shadow:0 0 20px -4px rgba(200,160,255,.45);
+}
+.logo{
+  box-shadow:0 8px 28px -8px rgba(200,150,255,.75),0 0 20px -6px rgba(255,170,210,.4) !important;
+}
+.bub{
+  transition:transform .2s cubic-bezier(.3,1.3,.5,1),box-shadow .25s ease;
+}
+.row:hover .bub{transform:translateY(-1px)}
+.panel.show,.card{
+  box-shadow:0 30px 80px -30px #000,0 0 50px -25px rgba(181,140,255,.2) !important;
+}
+
+/* Cat ears for MyCats */
+.av.ears,.pv.ears,.pfp.ears{position:relative}
+.av.ears::before,.pv.ears::before,.pfp.ears::before{
+  content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  width:38px;height:16px;background:transparent;z-index:2;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 18'%3E%3Cpath d='M4 16 L8 2 L14 14 Z' fill='%23ffb3d8' stroke='%23c06a9a' stroke-width='1.2'/%3E%3Cpath d='M26 14 L32 2 L36 16 Z' fill='%23ffb3d8' stroke='%23c06a9a' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size:contain;background-repeat:no-repeat;
+}
+.pv.ears::before{top:-9px;width:28px;height:12px}
+.pfp.ears::before{top:-14px;width:48px;height:20px}
+
+/* User context menu */
+#userMenu{
+  position:fixed;z-index:80;min-width:180px;background:rgba(22,16,34,.96);
+  border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:6px;
+  box-shadow:0 20px 50px -16px #000;backdrop-filter:blur(24px);display:none;
+  animation:up .18s cubic-bezier(.3,1.3,.5,1);
+}
+#userMenu.show{display:block}
+#userMenu button{
+  display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;
+  border:0;background:transparent;color:var(--txt);font:500 13px Inter;
+  border-radius:9px;cursor:pointer;text-align:left;
+}
+#userMenu button:hover{background:rgba(255,255,255,.08)}
+#userMenu button.danger{color:#ff8fa3}
+#userMenu button.danger:hover{background:rgba(255,100,130,.12)}
+#userMenu .sep{height:1px;background:var(--line);margin:4px 0}
+
+/* Passkey gate */
+#passGate{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 30% 20%,rgba(160,104,255,.22),transparent 40%),
+              radial-gradient(ellipse at 80% 80%,rgba(255,130,190,.16),transparent 42%),#090711;
+  padding:20px;
+}
+#passGate.hide{display:none}
+#passGate .card{width:min(380px,100%);text-align:center}
+#passGate h1{font-family:'Space Grotesk';font-size:26px;margin:0 0 6px;letter-spacing:-.5px}
+#passGate p{font-size:13px;color:var(--dim);margin:0 0 22px;line-height:1.5}
+#passGate input{text-align:center;letter-spacing:3px;font-size:17px}
+#passGate .err{color:#ff8fa3;font-size:12px;min-height:18px;margin-top:8px}
+#passGate .card{box-shadow:0 40px 100px -30px #000,0 0 60px -20px rgba(181,140,255,.3)}
+#empty .ring{box-shadow:0 0 40px -10px rgba(192,154,255,.35)}
+
+/* Attachment preview strip (Discord-style) */
+#attachBar{
+  display:none;gap:8px;padding:8px 10px 0;overflow-x:auto;flex-wrap:nowrap;
+  max-width:1100px;margin:0 auto;
+}
+#attachBar.show{display:flex}
+.att-item{
+  position:relative;flex:0 0 auto;width:72px;height:72px;border-radius:12px;
+  overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);
+}
+.att-item img{width:100%;height:100%;object-fit:cover}
+.att-item button{
+  position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;
+  border:0;background:rgba(0,0,0,.7);color:#fff;font-size:11px;cursor:pointer;
+  display:grid;place-items:center;line-height:1;
+}
+.att-item button:hover{background:#e74c3c}
+
+/* Multi-image grid inside a bubble */
+.img-grid{display:grid;gap:4px;border-radius:12px;overflow:hidden;max-width:320px}
+.img-grid.g1{grid-template-columns:1fr}
+.img-grid.g2{grid-template-columns:1fr 1fr}
+.img-grid.g3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.img-grid.g3 img:first-child{grid-column:1/-1}
+.img-grid.g4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.img-grid img{width:100%;height:100%;object-fit:cover;max-height:200px;cursor:zoom-in;display:block;background:#111}
+.img-grid.g1 img{max-height:320px}
+
+/* System messages */
+.row.system{justify-content:center;margin:6px 0;opacity:.85}
+.sysline{
+  font-size:11.5px;color:var(--dim);background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.06);padding:5px 12px;border-radius:20px;
+  max-width:90%;text-align:center;line-height:1.4;
+}
+
+/* Profile card */
+#profileModal{
+  position:fixed;inset:0;z-index:70;display:none;place-items:center;
+  background:rgba(5,5,12,.75);backdrop-filter:blur(16px);padding:18px;
+}
+#profileModal.show{display:grid}
+#profileModal .pcard{
+  width:min(380px,100%);background:linear-gradient(160deg,rgba(36,26,52,.97),rgba(16,12,26,.97));
+  border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;
+  box-shadow:0 40px 100px -30px #000,0 0 50px -20px rgba(181,140,255,.25);
+}
+#profileModal .phead{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+#profileModal .ppfp{width:72px;height:72px;border-radius:50%;overflow:hidden;flex:0 0 auto;display:grid;place-items:center;font-size:24px;font-weight:700;color:#0a0a12;border:2px solid rgba(255,255,255,.15);position:relative}
+#profileModal .ppfp img{width:100%;height:100%;object-fit:cover}
+#profileModal .pname{font:700 18px 'Space Grotesk';margin:0 0 2px}
+#profileModal .pmeta{font-size:11.5px;color:var(--dim)}
+#profileModal .pbio{font-size:13px;line-height:1.55;color:#e4dcec;margin:0 0 12px;white-space:pre-wrap}
+#profileModal .pfav{font-size:12px;color:var(--dim2);margin-bottom:10px}
+#profileModal .pgallery{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#profileModal .pgallery img{width:72px;height:72px;object-fit:cover;border-radius:12px;cursor:zoom-in;border:1px solid rgba(255,255,255,.1)}
+#profileModal .pactions{display:flex;gap:8px;flex-wrap:wrap}
+#profileModal .pactions button{flex:1;min-width:100px}
+
+/* Voice Channel panel (Discord-style) */
+#voiceBtn.on{background:linear-gradient(145deg,rgba(59,165,93,.35),rgba(45,125,70,.4));border-color:rgba(59,165,93,.5);color:#7ee8b5;box-shadow:0 0 18px -4px rgba(59,165,93,.55)}
+#voicePanel{
+  position:fixed;right:14px;top:78px;z-index:26;width:min(320px,calc(100vw - 28px));
+  background:rgba(18,14,28,.97);border:1px solid rgba(255,255,255,.14);
+  border-radius:18px;backdrop-filter:blur(28px) saturate(160%);
+  box-shadow:0 30px 70px -24px #000,0 0 40px -20px rgba(181,140,255,.25);display:none;flex-direction:column;overflow:hidden;
+  animation:up .22s cubic-bezier(.3,1.3,.5,1);
+}
+#voicePanel.show{display:flex}
+.vhead{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.vhead .vtitle{font:700 14px 'Space Grotesk';flex:1}
+.vhead .vstatus{font-size:11px;color:var(--dim2)}
+.vlist{padding:8px 10px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.vuser{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;font-size:13px}
+.vuser:hover{background:rgba(255,255,255,.05)}
+.vuser .vav{width:32px;height:32px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:12px;font-weight:700;color:#0a0a12;overflow:hidden}
+.vuser .vav img{width:100%;height:100%;object-fit:cover}
+.vuser .vname{flex:1;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vuser .vicons{display:flex;gap:4px;font-size:12px;opacity:.85}
+.vcontrols{display:flex;gap:6px;padding:12px;border-top:1px solid var(--line);background:rgba(0,0,0,.2)}
+.vcontrols button{
+  flex:1;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.06);color:#fff;font-size:16px;cursor:pointer;
+  display:grid;place-items:center;transition:.15s;
+}
+.vcontrols button:hover{background:rgba(255,255,255,.12)}
+.vcontrols button.active{background:rgba(255,100,120,.25);border-color:rgba(255,120,140,.35);color:#ffb0bc}
+.vcontrols button.green{background:rgba(59,165,93,.25);border-color:rgba(59,165,93,.4)}
+.vcontrols button.danger{background:rgba(237,66,69,.3);border-color:rgba(237,66,69,.45)}
+.vpreview{padding:0 12px 10px;display:none}
+.vpreview.show{display:block}
+.vpreview video{width:100%;border-radius:12px;background:#000;max-height:160px;object-fit:cover}
+
+/* Smoother general transitions */
+.row,.bub,.ico,.send,.panel,.crow,.av,.pv{transition:transform .18s cubic-bezier(.3,1.3,.5,1),opacity .18s,background .18s,box-shadow .18s}
+.row{animation:pop .28s cubic-bezier(.3,1.3,.5,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+
+/* Better mobile */
+@media(max-width:640px){
+  #voicePanel{right:8px;top:68px;width:calc(100vw - 16px)}
+  .ico,.send{min-width:44px;min-height:44px}
+  #ta{font-size:16px!important} /* prevent iOS zoom */
+  header{padding-top:max(10px,env(safe-area-inset-top))}
+  footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-height:700px){
+  #voicePanel{max-height:55dvh}
+}
+
 </style>
 </head>
 <body>
-<div id="wrap">
+<div id="passGate">
+  <div class="card">
+    <h1>🐱 Catroom</h1>
+    <p>This space is private.<br>Enter the passkey to continue.</p>
+    <input type="password" id="passInput" placeholder="••••••" maxlength="32" autocomplete="off">
+    <div class="err" id="passErr"></div>
+    <button class="go" id="passGo" style="margin-top:14px">Enter</button>
+  </div>
+</div>
+<div id="wrap" style="display:none">
 <div id="app">
   <header>
     <div class="brand">
-      <div class="logo">◈</div>
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3c-1.5 2.5-4 4-7 4 0 5 3 9 7 11 4-2 7-6 7-11-3 0-5.5-1.5-7-4z" fill="currentColor" opacity=".95"/><circle cx="9" cy="10" r="1.2" fill="#25132f"/><circle cx="15" cy="10" r="1.2" fill="#25132f"/></svg>
+      </div>
       <div style="min-width:0">
         <div class="ttl">catroom</div>
         <div class="sub"><span class="dot" id="dot"></span><span id="statusTxt">connecting</span></div>
@@ -300,9 +502,18 @@ body.fullscreen-fallback{overflow:hidden}
     <div class="spacer"></div>
     <div class="people" id="people"></div>
     <div class="hb">
-      <button class="ico" id="btnFull" title="Fullscreen" aria-label="Fullscreen">⛶</button>
-      <button class="ico" id="btnPin" title="Pinned">📌</button>
-      <button class="ico" id="btnSet" title="Settings">⚙</button>
+      <button class="ico" id="voiceBtn" title="Voice Channel" aria-label="Voice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="ico" id="btnFull" title="Fullscreen" aria-label="Fullscreen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="ico" id="btnPin" title="Pinned">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 17v5M9 10.5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6.5l3.5 3.5H5.5L9 10.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="ico" id="btnSet" title="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </header>
 
@@ -317,12 +528,21 @@ body.fullscreen-fallback{overflow:hidden}
 
   <footer>
     <div id="replyBar"><span class="txt">Replying to <b id="rbName"></b> · <span id="rbText"></span></span><button id="rbClose">✕</button></div>
+    <div id="attachBar"></div>
     <div class="crow">
-      <button class="ico" id="btnEmoji" title="Emoji">🙂</button>
-      <button class="ico gifbtn" id="btnGif" title="GIFs">GIF</button>
-      <button class="ico" id="btnAttach" title="Upload">📎</button>
+      <button class="ico" id="btnEmoji" title="Emoji" aria-label="Emoji">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8.5 14.5c1.2 1.4 2.6 2 3.5 2s2.3-.6 3.5-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="ico gifbtn" id="btnGif" title="GIFs" aria-label="GIFs">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><text x="12" y="15.5" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor" font-family="Inter,system-ui">GIF</text></svg>
+      </button>
+      <button class="ico" id="btnAttach" title="Upload" aria-label="Upload">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21.4 11.6l-8.5 8.5a5 5 0 0 1-7.1-7.1l9.2-9.2a3.2 3.2 0 0 1 4.5 4.5l-9.2 9.2a1.4 1.4 0 0 1-2-2l8.1-8.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <textarea id="ta" rows="1" placeholder="Message"></textarea>
-      <button class="send" id="btnSend">➤</button>
+      <button class="send" id="btnSend" aria-label="Send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
     <input type="file" id="file" accept="image/*" hidden multiple>
     <input type="file" id="pfpFile" accept="image/*" hidden>
@@ -385,18 +605,63 @@ body.fullscreen-fallback{overflow:hidden}
       </div>
       <div class="lbl">Color</div>
       <div class="colrow" id="setCol"></div>
-      <div class="srow" style="margin-bottom:4px"><button class="sbtn" id="saveProfile">save profile</button></div>
+      <div class="lbl">Bio</div>
+      <textarea id="setBio" rows="3" maxlength="160" placeholder="A little about you…" style="width:100%;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:13px;padding:10px 12px;outline:none;resize:vertical;margin-bottom:14px"></textarea>
+      <div class="lbl">Favorite emoji</div>
+      <input type="text" id="setFavEmoji" maxlength="8" placeholder="e.g. 🐱" style="width:100%;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:16px;padding:10px 12px;outline:none;margin-bottom:14px">
+      <div class="lbl">Profile gallery (up to 3 images)</div>
+      <div id="setGallery" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
+      <div class="srow" style="margin-bottom:4px">
+        <button class="sbtn" id="setGalleryAdd">add image</button>
+        <button class="sbtn" id="saveProfile">save profile</button>
+      </div>
+      <input type="file" id="galleryFile" accept="image/*" hidden>
 
       <div class="divline"></div>
-      <div class="hint" style="margin:0 0 12px">Chat settings are already configured. Nothing technical to set up here.</div>
+      <div class="hint" style="margin:0 0 12px">Your profile is visible to everyone in the room.</div>
       <div class="divline"></div>
       <div class="srow"><button class="sbtn danger" id="wipe">clear this device's cache</button></div>
     </div>
   </div>
 
+  <div id="profileModal">
+    <div class="pcard">
+      <div class="phead">
+        <div class="ppfp" id="profPfp"></div>
+        <div>
+          <div class="pname" id="profName"></div>
+          <div class="pmeta" id="profMeta"></div>
+        </div>
+      </div>
+      <div class="pbio" id="profBio"></div>
+      <div class="pfav" id="profFav"></div>
+      <div class="pgallery" id="profGallery"></div>
+      <div class="pactions" id="profActions"></div>
+      <button class="sbtn" id="profClose" style="width:100%;margin-top:10px">close</button>
+    </div>
+  </div>
+
   <div id="lb"><img id="lbImg" alt=""></div>
+
+  <!-- Discord-style Voice Channel panel -->
+  <div id="voicePanel">
+    <div class="vhead">
+      <div class="vtitle">Voice Channel</div>
+      <div class="vstatus" id="vStatus">Not connected</div>
+    </div>
+    <div class="vlist" id="vList"></div>
+    <div class="vpreview" id="vPreview"><video id="vLocal" autoplay muted playsinline></video></div>
+    <div class="vcontrols">
+      <button id="vMute" title="Mute">🎤</button>
+      <button id="vDeaf" title="Deafen">🎧</button>
+      <button id="vCam" title="Camera">📷</button>
+      <button id="vShare" title="Screenshare">🖥️</button>
+      <button id="vLeave" class="danger" title="Disconnect">✕</button>
+    </div>
+  </div>
 </div>
 </div>
+<div id="userMenu"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -426,7 +691,7 @@ const saveS=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 
 const st={me:null,accountRef:null,msgs:new Map(),pins:new Set(),people:new Map(),
   typing:new Map(),custom:new Map(),db:null,fbApp:null,live:false,reply:null,lastDay:'',
-  hb:null,last:null};
+  hb:null,last:null,banned:new Set(),voice:new Map(),pendingImages:[],mutedMap:new Map()};
 const gif={q:'',pos:0,loading:false,done:false,gen:0,tab:'discover'};
 const GIF_FAV_KEY='catroom.gifFavorites.v1';
 let gifFavorites=(()=>{try{return JSON.parse(localStorage.getItem(GIF_FAV_KEY))||[]}catch(e){return[]}})();
@@ -434,13 +699,14 @@ function saveGifFavorites(){try{localStorage.setItem(GIF_FAV_KEY,JSON.stringify(
 saveGifFavorites();
 
 const isAdmin=()=>!!st.me&&st.me.name.trim().toLowerCase()==='mycats';
+const isMyCats=n=>!!n&&n.trim().toLowerCase()==='mycats';
 const initial=n=>(n||'?').trim().charAt(0).toUpperCase()||'?';
 
 function loadLocal(){try{(JSON.parse(localStorage.getItem(CACHE))||[]).forEach(m=>{if(m&&m.id){st.msgs.set(m.id,m);if(m.pinned)st.pins.add(m.id)}})}catch(e){}}
 function saveLocal(){try{localStorage.setItem(CACHE,JSON.stringify([...st.msgs.values()].sort((a,b)=>a.ts-b.ts).slice(-600)))}catch(e){}}
 
 function avatar(cls,obj){
-  const d=mk('div',cls);
+  const d=mk('div',cls+(isMyCats(obj.name)?' ears':''));
   d.style.background=obj.color||'#555';
   if(obj.pfp){const i=mk('img');i.src=obj.pfp;i.alt='';d.appendChild(i)}
   else d.textContent=initial(obj.name);
@@ -448,6 +714,7 @@ function avatar(cls,obj){
 }
 function paintPfp(el,obj){
   el.innerHTML='';el.style.background=obj.color||'#555';
+  el.classList.toggle('ears',isMyCats(obj.name));
   if(obj.pfp){const i=mk('img');i.src=obj.pfp;el.appendChild(i)}
   else el.textContent=initial(obj.name);
 }
@@ -484,7 +751,31 @@ async function startFirebase(){
     if(on){pingPresence();clearInterval(st.hb);st.hb=setInterval(pingPresence,12000)}
     else clearInterval(st.hb);
   });
-  st.db.ref('messages').on('child_added',s=>{const m=s.val();if(m&&m.id)upsert(m)});
+  // Paginated messages: load newest 30 first, then older on scroll up
+  st.msgPage={oldest:null,loading:false,hasMore:true,ready:false};
+  const msgRef=st.db.ref('messages').orderByChild('ts');
+  // Initial batch
+  msgRef.limitToLast(30).once('value',snap=>{
+    const list=[];
+    snap.forEach(c=>{const m=c.val();if(m&&m.id)list.push(m)});
+    list.sort((a,b)=>a.ts-b.ts);
+    list.forEach(m=>{
+      st.msgs.set(m.id,m);
+      if(m.pinned)st.pins.add(m.id);
+      if(!st.msgPage.oldest||m.ts<st.msgPage.oldest)st.msgPage.oldest=m.ts;
+    });
+    st.msgPage.ready=true;
+    st.msgPage.hasMore=list.length>=30;
+    saveLocal();
+    renderAll();
+    // Force scroll to bottom after initial load
+    requestAnimationFrame(()=>{const l=$('#msgs');l.scrollTop=l.scrollHeight});
+  });
+  // Live new messages
+  msgRef.limitToLast(1).on('child_added',s=>{
+    const m=s.val();
+    if(m&&m.id&&!st.msgs.has(m.id))upsert(m);
+  });
   st.db.ref('messages').on('child_changed',s=>{const m=s.val();if(m&&m.id)upsert(m)});
   st.db.ref('messages').on('child_removed',s=>removeMsg(s.key));
   st.db.ref('presence').on('child_added',s=>{st.people.set(s.key,s.val());renderPeople()});
@@ -494,7 +785,16 @@ async function startFirebase(){
   st.db.ref('typing').on('child_removed',s=>{st.typing.delete(s.key);renderTyping()});
   st.db.ref('emojis').on('child_added',s=>{st.custom.set(s.key,s.val());if($('#emojiPanel').classList.contains('show'))renderEmoji()});
   st.db.ref('emojis').on('child_removed',s=>{st.custom.delete(s.key);if($('#emojiPanel').classList.contains('show'))renderEmoji()});
+  st.db.ref('voice').on('child_added',s=>{st.voice.set(s.key,s.val());renderVoiceList()});
+  st.db.ref('voice').on('child_changed',s=>{st.voice.set(s.key,s.val());renderVoiceList()});
+  st.db.ref('voice').on('child_removed',s=>{st.voice.delete(s.key);renderVoiceList()});
+  st.db.ref('banned').on('child_added',s=>{st.banned.add(s.key)});
+  st.db.ref('banned').on('child_removed',s=>{st.banned.delete(s.key)});
+  st.db.ref('muted').on('child_added',s=>{st.mutedMap.set(s.key,s.val())});
+  st.db.ref('muted').on('child_changed',s=>{st.mutedMap.set(s.key,s.val())});
+  st.db.ref('muted').on('child_removed',s=>{st.mutedMap.delete(s.key)});
   st.db.ref('presence/'+st.me.id).onDisconnect().remove();
+  st.db.ref('voice/'+st.me.id).onDisconnect().remove();
 }
 
 function upsert(m){
@@ -502,8 +802,10 @@ function upsert(m){
   st.msgs.set(m.id,m);
   if(m.pinned)st.pins.add(m.id);else st.pins.delete(m.id);
   saveLocal();
-  if(had)patchMsg(m);else appendMsg(m);
-  renderPins();updateEmpty();
+  // Always re-render so messages stay correctly ordered by time
+  // (Firebase child events arrive in key order, not timestamp order)
+  renderAll();
+  if(!had)maybeNotifyMention(m);
 }
 function jumpToMessage(id){
   const target=$('#msgs').querySelector('[data-id="'+CSS.escape(String(id))+'"]');
@@ -515,14 +817,47 @@ function jumpToMessage(id){
   setTimeout(()=>target.classList.remove('flash'),1400);
 }
 function removeMsg(id){
-  const n=$('#msgs').querySelector('[data-id="'+id+'"]');
-  if(n)n.remove();
-  st.msgs.delete(id);st.pins.delete(id);saveLocal();renderPins();updateEmpty();
+  st.msgs.delete(id);st.pins.delete(id);saveLocal();
+  renderAll();
 }
-function updateEmpty(){$('#empty').style.display=st.msgs.size?'none':'grid'}
+function updateEmpty(){
+  // Only show empty after we know the initial batch finished
+  const ready=st.msgPage?st.msgPage.ready:true;
+  $('#empty').style.display=(ready&&!st.msgs.size)?'grid':'none';
+}
+
+async function loadOlderMessages(){
+  if(!st.db||!st.msgPage||st.msgPage.loading||!st.msgPage.hasMore||!st.msgPage.oldest)return;
+  st.msgPage.loading=true;
+  const list=$('#msgs');
+  const prevHeight=list.scrollHeight;
+  try{
+    const snap=await st.db.ref('messages').orderByChild('ts').endAt(st.msgPage.oldest-1).limitToLast(30).once('value');
+    const batch=[];
+    snap.forEach(c=>{const m=c.val();if(m&&m.id&&!st.msgs.has(m.id))batch.push(m)});
+    batch.sort((a,b)=>a.ts-b.ts);
+    if(!batch.length){st.msgPage.hasMore=false;st.msgPage.loading=false;return}
+    batch.forEach(m=>{
+      st.msgs.set(m.id,m);
+      if(m.pinned)st.pins.add(m.id);
+      if(m.ts<st.msgPage.oldest)st.msgPage.oldest=m.ts;
+    });
+    st.msgPage.hasMore=batch.length>=30;
+    saveLocal();
+    renderAll();
+    // Keep scroll position stable after prepending older messages
+    requestAnimationFrame(()=>{list.scrollTop=list.scrollHeight-prevHeight});
+  }catch(e){console.warn('load older failed',e)}
+  st.msgPage.loading=false;
+}
 
 function renderText(txt){
   let h=esc(txt);
+  // Mentions: @username
+  h=h.replace(/(^|[\s])@([a-zA-Z0-9 _.-]{2,18})\b/g,(m,pre,name)=>{
+    const isMe=st.me&&name.toLowerCase()===st.me.name.toLowerCase();
+    return pre+'<span class="mention'+(isMe?' me':'')+'">@'+esc(name)+'</span>';
+  });
   h=h.replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
   st.custom.forEach((url,name)=>{h=h.split(':'+name+':').join('<img class="ce" src="'+esc(url)+'" alt="">')});
   return h;
@@ -535,14 +870,39 @@ function dayLabel(ts){
   return d.toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'});
 }
 
+function displayUser(m){
+  // Always show current profile for yourself so pfp/color stay up to date
+  if(st.me&&(m.uid===st.me.id||(m.name&&st.me.name&&m.name.trim().toLowerCase()===st.me.name.trim().toLowerCase()))){
+    return {name:st.me.name,color:st.me.color,pfp:st.me.pfp,uid:st.me.id};
+  }
+  return m;
+}
 function msgNode(m){
-  const mine=st.me&&m.uid===st.me.id;
+  if(m.system){
+    const row=mk('div','row system');
+    row.dataset.id=m.id;
+    const body=mk('div','sysline',esc(m.text||''));
+    row.appendChild(body);
+    return row;
+  }
+  const user=displayUser(m);
+  const mine=!!st.me&&(m.uid===st.me.id||(m.name&&st.me.name&&m.name.trim().toLowerCase()===st.me.name.trim().toLowerCase()));
   const row=mk('div','row'+(mine?' me':''));
   row.dataset.id=m.id;
-  row.appendChild(avatar('av',m));
+  const av=avatar('av',user);
+  av.style.cursor='pointer';
+  av.title='View profile';
+  av.onclick=e=>{e.stopPropagation();openProfile(m.uid,user.name)};
+  if(isAdmin()&&!mine){
+    av.title='Profile / admin';
+  }
+  row.appendChild(av);
   const body=mk('div','body');
   const meta=mk('div','meta');
-  meta.appendChild(mk('span','nm',esc(m.name)));
+  const nm=mk('span','nm',esc(user.name));
+  nm.style.cursor='pointer';
+  nm.onclick=e=>{e.stopPropagation();openProfile(m.uid,user.name)};
+  meta.appendChild(nm);
   meta.appendChild(mk('span','ts',fmtTime(m.ts)));
   if(m.edited)meta.appendChild(mk('span','tag','edited'));
   if(m.pinned)meta.appendChild(mk('span','pinmark','📌'));
@@ -554,11 +914,16 @@ function msgNode(m){
     body.appendChild(q);
   }
   const bub=mk('div','bub');
-  if(m.img){
+  const imgs=m.imgs||(m.img?[m.img]:[]);
+  if(imgs.length){
     bub.classList.add('big');
-    const im=mk('img','pic');im.src=m.img;im.alt='image';im.loading='lazy';
-    im.onclick=()=>{$('#lbImg').src=m.img;$('#lb').classList.add('show')};
-    bub.appendChild(im);
+    const grid=mk('div','img-grid g'+Math.min(imgs.length,4));
+    imgs.slice(0,4).forEach(src=>{
+      const im=mk('img');im.src=src;im.alt='image';im.loading='lazy';im.referrerPolicy='no-referrer';
+      im.onclick=()=>{$('#lbImg').src=src;$('#lb').classList.add('show')};
+      grid.appendChild(im);
+    });
+    bub.appendChild(grid);
     if(m.text)bub.appendChild(mk('div',null,renderText(m.text)));
   } else bub.innerHTML=renderText(m.text||'');
   body.appendChild(bub);
@@ -576,7 +941,7 @@ function msgNode(m){
 
 function appendMsg(m){
   const list=$('#msgs');
-  const bottom=list.scrollHeight-list.scrollTop-list.clientHeight<160;
+  const bottom=list.scrollHeight-list.scrollTop-list.clientHeight<180;
   const day=dayLabel(m.ts);
   if(day!==st.lastDay){st.lastDay=day;list.appendChild(mk('div','divider',esc(day)))}
   const prev=st.last;
@@ -592,9 +957,17 @@ function patchMsg(m){
   n.replaceWith(msgNode(m));
 }
 function renderAll(){
-  const l=$('#msgs');l.innerHTML='';st.lastDay='';st.last=null;
+  const l=$('#msgs');
+  const nearBottom=l.scrollHeight-l.scrollTop-l.clientHeight<220||l.scrollTop===0;
+  l.innerHTML='';st.lastDay='';st.last=null;
+  // Oldest at top, newest at bottom (classic chat)
   [...st.msgs.values()].sort((a,b)=>a.ts-b.ts).forEach(appendMsg);
-  renderPins();renderPeople();l.scrollTop=l.scrollHeight;updateEmpty();
+  renderPins();renderPeople();
+  // Prefer bottom so you land on the latest messages
+  if(nearBottom||!st.msgs.size||(st.msgPage&&!st.msgPage.ready)){
+    l.scrollTop=l.scrollHeight;
+  }
+  updateEmpty();
 }
 function renderPins(){
   const el=$('#pins');
@@ -603,7 +976,8 @@ function renderPins(){
   const l=$('#pinList');l.innerHTML='';
   [...st.pins].forEach(id=>{
     const m=st.msgs.get(id);if(!m)return;
-    const c=mk('div','pinchip','<b>'+esc(m.name)+'</b><span>'+(m.img&&!m.text?'[image]':esc((m.text||'').slice(0,70)))+'</span>');
+    const hasImg=!!(m.img||(m.imgs&&m.imgs.length));
+    const c=mk('div','pinchip','<b>'+esc(m.name)+'</b><span>'+(hasImg&&!m.text?'[image]':esc((m.text||'').slice(0,70)))+'</span>');
     c.onclick=()=>jumpToMessage(id);
     l.appendChild(c);
   });
@@ -622,7 +996,8 @@ function renderTyping(){
 }
 
 function startReply(m){
-  st.reply={id:m.id,name:m.name,text:m.img?'[image]':(m.text||'').slice(0,90)};
+  const hasImg=!!(m.img||(m.imgs&&m.imgs.length));
+  st.reply={id:m.id,name:m.name,text:hasImg?'[image]':(m.text||'').slice(0,90)};
   $('#rbName').textContent=m.name;$('#rbText').textContent=st.reply.text;
   $('#replyBar').classList.add('show');$('#ta').focus();
 }
@@ -649,19 +1024,49 @@ function startEdit(row,m){
 function delMsg(m){removeMsg(m.id);del(m.id)}
 function togglePin(m){const nm=Object.assign({},m,{pinned:!m.pinned});upsert(nm);put(nm)}
 
+function renderAttachBar(){
+  const bar=$('#attachBar');
+  bar.innerHTML='';
+  if(!st.pendingImages.length){bar.classList.remove('show');return}
+  bar.classList.add('show');
+  st.pendingImages.forEach((src,i)=>{
+    const item=mk('div','att-item');
+    const im=mk('img');im.src=src;item.appendChild(im);
+    const x=mk('button',null,'✕');
+    x.onclick=()=>{st.pendingImages.splice(i,1);renderAttachBar()};
+    item.appendChild(x);
+    bar.appendChild(item);
+  });
+}
+function clearPending(){st.pendingImages=[];renderAttachBar()}
+
 function send(){
+  if(st.banned.has(st.me.id)){alert('You are banned from sending messages.');return}
+  if(isMuted(st.me.id)){
+    const rec=st.mutedMap.get(st.me.id);
+    const left=rec&&rec.until?Math.max(0,Math.ceil((rec.until-Date.now())/60000)):null;
+    alert(left!=null?('You are muted for about '+left+' more minute(s).'):'You are muted.');
+    return;
+  }
   const ta=$('#ta'),text=ta.value.trim();
-  if(!text)return;
-  const m={id:uid(),uid:st.me.id,name:st.me.name,color:st.me.color,pfp:st.me.pfp||null,ts:Date.now(),text};
+  const imgs=st.pendingImages.slice();
+  if(!text&&!imgs.length)return;
+  const m={id:uid(),uid:st.me.id,name:st.me.name,color:st.me.color,pfp:st.me.pfp||null,ts:Date.now(),text:text||''};
+  if(imgs.length===1)m.img=imgs[0];
+  else if(imgs.length>1)m.imgs=imgs;
   if(st.reply)m.reply=st.reply;
   upsert(m);put(m);
-  ta.value='';grow();clearReply();
+  ta.value='';grow();clearReply();clearPending();
+  closePanels();
   if(st.db)st.db.ref('typing/'+st.me.id).remove();
 }
 function sendImage(src){
+  // Used by GIF picker — still sends immediately as a single image message
+  if(st.banned.has(st.me.id)){alert('You are banned from sending messages.');return}
+  if(isMuted(st.me.id)){alert('You are muted.');return}
   const m={id:uid(),uid:st.me.id,name:st.me.name,color:st.me.color,pfp:st.me.pfp||null,ts:Date.now(),text:'',img:src};
   if(st.reply)m.reply=st.reply;
-  upsert(m);put(m);clearReply();
+  upsert(m);put(m);clearReply();closePanels();
 }
 function readImage(file,max,q0){
   return new Promise((res,rej)=>{
@@ -681,31 +1086,50 @@ function readImage(file,max,q0){
   });
 }
 async function handleFiles(files){
-  for(const f of files){if(!f.type.startsWith('image/'))continue;try{sendImage(await readImage(f,1300,.85))}catch(e){}}
+  for(const f of files){
+    if(!f.type.startsWith('image/'))continue;
+    if(st.pendingImages.length>=8)break;
+    try{
+      const src=await readImage(f,1100,.82);
+      st.pendingImages.push(src);
+    }catch(e){}
+  }
+  renderAttachBar();
+  closePanels();
 }
 
 $('#pfpFile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';
   if(!f)return;
   try{
-    st.me.pfp=await readImage(f,320,.9);
+    // Stronger compression so Firebase can store the data URL reliably
+    st.me.pfp=await readImage(f,180,.72);
     paintPfp($('#obPfp'),st.me);paintPfp($('#setPfp'),st.me);
-    S.me=st.me;saveS();if(st.me.name)pingPresence();
-  }catch(err){}
+    S.me=st.me;saveS();
+    if(st.me.name)pingPresence();
+    // Immediately persist to account if logged in
+    if(st.accountRef){
+      try{await st.accountRef.update({profile:{pfp:st.me.pfp||null,color:st.me.color||COLORS[0]}})}catch(err){}
+    }
+  }catch(err){console.warn('PFP upload failed',err)}
 };
 function clearPfp(){
   st.me.pfp=null;paintPfp($('#obPfp'),st.me);paintPfp($('#setPfp'),st.me);
-  S.me=st.me;saveS();if(st.me.name)pingPresence();
+  S.me=st.me;saveS();
+  if(st.me.name)pingPresence();
+  if(st.accountRef){
+    st.accountRef.update({profile:{pfp:null,color:st.me.color||COLORS[0]}}).catch(()=>{});
+  }
 }
 
 /* emoji */
 const EMOJI={
-  '🙂':['😀 grinning','😃 smiley','😄 happy','😁 grin','😆 laugh','😅 sweat smile','🤣 rofl','😂 tears','🙂 smile','🙃 upside down','😉 wink','😊 blush','😇 angel','🥰 love','😍 heart eyes','🤩 star struck','😘 kiss','😋 yum','😛 tongue','😜 wink tongue','🤪 crazy','😝 squint','🤑 money mouth','🤗 hug','🤭 hand over mouth','🤫 shush','🤔 thinking','🤐 zipper','🤨 eyebrow','😐 neutral','😑 blank','😶 no mouth','😏 smirk','😒 unamused','🙄 eye roll','😬 grimace','🤥 lying','😌 relieved','😔 sad','😪 sleepy','🤤 drool','😴 sleeping','😷 mask','🤒 fever','🤕 hurt','🤢 nauseous','🤮 vomit','🤧 sneeze','🥵 hot','🥶 cold','🥴 woozy','😵 dizzy','🤯 mind blown','🤠 cowboy','🥳 party','😎 cool','🤓 nerd','🧐 monocle','😕 confused','😟 worried','🙁 frown','😮 wow','😯 hushed','😲 astonished','😳 flushed','🥺 pleading','😨 fearful','😰 anxious','😥 sad sweat','😢 cry','😭 sobbing','😱 scream','😖 confounded','😣 persevere','😞 disappointed','😩 weary','😫 tired','🥱 yawn','😤 huff','😡 angry','😠 mad','🤬 swearing','😈 devil','💀 skull','💩 poop','🤡 clown','👻 ghost','👽 alien','🤖 robot','😺 cat smile','😸 cat grin','😹 cat tears','😻 cat love','😼 cat smirk','😽 cat kiss','🙀 cat scream','😿 cat cry','😾 cat pout'],
-  '👍':['👋 wave','🤚 hand','🖐 fingers','✋ stop','🖖 vulcan','👌 perfect','🤌 pinch','🤏 small','✌️ peace','🤞 luck','🤟 love you','🤘 rock','🤙 shaka','👈 left','👉 right','👆 up','👇 down','☝️ index','👍 thumbs up','👎 thumbs down','✊ fist','👊 punch','👏 clap','🙌 hooray','👐 open hands','🤲 palms','🤝 handshake','🙏 pray','💪 muscle','🦾 robot arm','✍️ writing','💅 nails','🫶 heart hands','👀 eyes'],
-  '🐶':['🐶 dog','🐱 cat','🐭 mouse','🐹 hamster','🐰 bunny','🦊 fox','🐻 bear','🐼 panda','🐨 koala','🐯 tiger','🦁 lion','🐮 cow','🐷 pig','🐸 frog','🐵 monkey','🐔 chicken','🐧 penguin','🐦 bird','🦆 duck','🦅 eagle','🦉 owl','🦇 bat','🐺 wolf','🐴 horse','🦄 unicorn','🐝 bee','🦋 butterfly','🐌 snail','🐞 ladybug','🐢 turtle','🐍 snake','🦎 lizard','🐙 octopus','🦑 squid','🦐 shrimp','🦀 crab','🐠 fish','🐬 dolphin','🐳 whale','🦈 shark','🐊 crocodile','🐘 elephant','🦒 giraffe','🦓 zebra','🐪 camel','🦔 hedgehog','🌵 cactus','🌲 tree','🌴 palm','🌱 seedling','🌿 herb','🍀 clover','🍁 maple','🌸 blossom','🌺 hibiscus','🌻 sunflower','🌹 rose','🌷 tulip','🍄 mushroom','🌙 moon','⭐ star','🌟 glow','✨ sparkles','⚡ lightning','🔥 fire','💧 water','🌈 rainbow','☀️ sun','☁️ cloud'],
-  '🍕':['🍕 pizza','🍔 burger','🍟 fries','🌭 hotdog','🥪 sandwich','🌮 taco','🌯 burrito','🍗 chicken','🥩 steak','🍳 egg','🥞 pancakes','🧇 waffle','🍞 bread','🥐 croissant','🥨 pretzel','🧀 cheese','🍿 popcorn','🍦 icecream','🍩 donut','🍪 cookie','🎂 cake','🍰 slice cake','🧁 cupcake','🍫 chocolate','🍬 candy','🍭 lollipop','🍮 pudding','🍯 honey','🥛 milk','☕ coffee','🍵 tea','🧋 boba','🥤 soda','🍺 beer','🍻 cheers','🍷 wine','🥂 champagne','🍸 cocktail','🧊 ice','🍎 apple','🍌 banana','🍉 watermelon','🍇 grapes','🍓 strawberry','🫐 blueberry','🍒 cherries','🍑 peach','🥭 mango','🍍 pineapple','🥥 coconut','🥝 kiwi','🍅 tomato','🥑 avocado','🌽 corn','🥕 carrot','🥦 broccoli'],
-  '⚽':['⚽ soccer','🏀 basketball','🏈 football','⚾ baseball','🎾 tennis','🏐 volleyball','🎱 pool','🏓 ping pong','🏸 badminton','🥊 boxing','🥋 karate','⛳ golf','🎯 target','🎳 bowling','🎮 gaming','🕹 joystick','🎲 dice','🧩 puzzle','♟ chess','🎰 slots','🎨 art','🎬 movie','🎤 mic','🎧 headphones','🎼 notes','🎹 piano','🥁 drums','🎸 guitar','🎺 trumpet','🎻 violin','🎷 sax','🎉 party popper','🎊 confetti','🎁 gift','🎈 balloon','🏆 trophy','🥇 gold','🥈 silver','🥉 bronze','🏅 medal','👑 crown','💎 gem','🔮 crystal ball'],
-  '💡':['💡 idea','🔋 battery','🔌 plug','💻 laptop','🖥 desktop','⌨️ keyboard','🖱 mouse','💾 floppy','📱 phone','☎️ telephone','📞 call','📠 fax','📺 tv','📷 camera','📸 flash camera','🎥 video camera','📹 camcorder','🔍 search','🕯 candle','🔦 flashlight','🏮 lantern','📚 books','📖 open book','📝 note','✏️ pencil','🖊 pen','📌 pushpin','📍 pin','📎 paperclip','🔗 link','📏 ruler','📐 triangle','✂️ scissors','🗂 folder','📦 box','🗑 trash','🔒 lock','🔓 unlock','🔑 key','🛡 shield','⚙️ gear','🔧 wrench','🔨 hammer','🧲 magnet','🧪 test tube','🔬 microscope','🔭 telescope','💊 pill','🩹 bandage','🩺 stethoscope','🚀 rocket','🛸 ufo','🛰 satellite','🌍 earth','🗺 map','🧭 compass','⏰ alarm clock','⌛ hourglass','📅 calendar','🔔 bell','📣 megaphone','📢 speaker','🎵 music note','💬 bubble','💭 thought','❓ question','❗ exclamation','💯 perfect','✅ check','❌ cross','⚠️ warning'],
+  '🙂':['😀 grinning','😃 smiley','😄 happy','😁 grin','😆 laugh','😅 sweat smile','🤣 rofl','😂 tears','🙂 smile','🙃 upside down','😉 wink','😊 blush','😇 angel','🥰 love','😍 heart eyes','🤩 star struck','😘 kiss','😗 kiss face','😚 kiss closed','😙 kiss smile','😋 yum','😛 tongue','😜 wink tongue','🤪 crazy','😝 squint','🤑 money mouth','🤗 hug','🤭 hand over mouth','🤫 shush','🤔 thinking','🤐 zipper','🤨 eyebrow','😐 neutral','😑 blank','😶 no mouth','😏 smirk','😒 unamused','🙄 eye roll','😬 grimace','🤥 lying','😌 relieved','😔 sad','😪 sleepy','🤤 drool','😴 sleeping','😷 mask','🤒 fever','🤕 hurt','🤢 nauseous','🤮 vomit','🤧 sneeze','🥵 hot','🥶 cold','🥴 woozy','😵 dizzy','🤯 mind blown','🤠 cowboy','🥳 party','🥸 disguise','😎 cool','🤓 nerd','🧐 monocle','😕 confused','😟 worried','🙁 frown','😮 wow','😯 hushed','😲 astonished','😳 flushed','🥺 pleading','😨 fearful','😰 anxious','😥 sad sweat','😢 cry','😭 sobbing','😱 scream','😖 confounded','😣 persevere','😞 disappointed','😓 downcast','😩 weary','😫 tired','🥱 yawn','😤 huff','😡 angry','😠 mad','🤬 swearing','😈 devil','👿 imp','💀 skull','☠️ skull crossbones','💩 poop','🤡 clown','👹 ogre','👺 goblin','👻 ghost','👽 alien','👾 space invader','🤖 robot','😺 cat smile','😸 cat grin','😹 cat tears','😻 cat love','😼 cat smirk','😽 cat kiss','🙀 cat scream','😿 cat cry','😾 cat pout','🙈 see no','🙉 hear no','🙊 speak no'],
+  '👍':['👋 wave','🤚 hand','🖐 fingers','✋ stop','🖖 vulcan','👌 perfect','🤌 pinch','🤏 small','✌️ peace','🤞 luck','🤟 love you','🤘 rock','🤙 shaka','👈 left','👉 right','👆 up','🖕 middle','👇 down','☝️ index','👍 thumbs up','👎 thumbs down','✊ fist','👊 punch','🤛 left fist','🤜 right fist','👏 clap','🙌 hooray','👐 open hands','🤲 palms','🤝 handshake','🙏 pray','💪 muscle','🦾 robot arm','🦵 leg','🦶 foot','👂 ear','👃 nose','🧠 brain','👀 eyes','👁️ eye','👅 tongue','👄 lips','💋 kiss mark','🩸 blood','✍️ writing','💅 nails','🤳 selfie','💃 dance','🕺 man dance','🫶 heart hands'],
+  '🐶':['🐶 dog','🐱 cat','🐭 mouse','🐹 hamster','🐰 bunny','🦊 fox','🐻 bear','🐼 panda','🐻‍❄️ polar bear','🐨 koala','🐯 tiger','🦁 lion','🐮 cow','🐷 pig','🐸 frog','🐵 monkey','🙈 see-no-monkey','🙉 hear-no-monkey','🙊 speak-no-monkey','🐔 chicken','🐧 penguin','🐦 bird','🐤 chick','🐣 hatching','🐥 front chick','🦆 duck','🦅 eagle','🦉 owl','🦇 bat','🐺 wolf','🐗 boar','🐴 horse','🦄 unicorn','🐝 bee','🪱 worm','🐛 bug','🦋 butterfly','🐌 snail','🐞 ladybug','🐜 ant','🪰 fly','🪲 beetle','🪳 cockroach','🦟 mosquito','🦗 cricket','🕷 spider','🕸 web','🦂 scorpion','🐢 turtle','🐍 snake','🦎 lizard','🦖 t-rex','🦕 sauropod','🐙 octopus','🦑 squid','🦐 shrimp','🦞 lobster','🦀 crab','🐡 blowfish','🐠 tropical fish','🐟 fish','🐬 dolphin','🐳 whale','🐋 whale2','🦈 shark','🐊 crocodile','🐅 tiger2','🐆 leopard','🦓 zebra','🦍 gorilla','🦧 orangutan','🦣 mammoth','🐘 elephant','🦛 hippo','🦏 rhino','🐪 camel','🐫 two-hump','🦒 giraffe','🦘 kangaroo','🦬 bison','🐃 water buffalo','🐂 ox','🐄 cow2','🐎 horse2','🐖 pig2','🐏 ram','🐑 sheep','🦙 llama','🐐 goat','🦌 deer','🐕 dog2','🐩 poodle','🦮 guide dog','🐕‍🦺 service dog','🐈 cat2','🐈‍⬛ black cat','🪶 feather','🦅 eagle2','🦤 dodo','🦚 peacock','🦜 parrot','🦢 swan','🦩 flamingo','🕊 dove','🐇 rabbit2','🦝 raccoon','🦨 skunk','🦡 badger','🦫 beaver','🦦 otter','🦥 sloth','🐁 mouse2','🐀 rat','🐿 chipmunk','🦔 hedgehog','🌵 cactus','🎄 tree','🌲 evergreen','🌳 deciduous','🌴 palm','🪵 wood','🌱 seedling','🌿 herb','☘️ shamrock','🍀 clover','🎋 bamboo','🍃 leaves','🍂 fallen','🍁 maple','🪺 nest','🍄 mushroom','🪸 coral','🐚 shell','🌾 rice','💐 bouquet','🌷 tulip','🌹 rose','🥀 wilted','🌺 hibiscus','🌸 blossom','🌼 daisy','🌻 sunflower','🌞 sun face','🌝 full moon face','🌛 first quarter','🌜 last quarter','🌚 new moon face','🌕 full moon','🌖 waning gibbous','🌗 last quarter moon','🌘 waning crescent','🌑 new moon','🌒 waxing crescent','🌓 first quarter moon','🌔 waxing gibbous','🌙 crescent','🌎 earth americas','🌍 earth africa','🌏 earth asia','🪐 ringed planet','💫 dizzy','⭐ star','🌟 glow','✨ sparkles','⚡ lightning','🔥 fire','💥 boom','☄️ comet','☀️ sun','🌤️ sun cloud','⛅ sun behind cloud','🌥️ cloud sun','☁️ cloud','🌦️ sun rain','🌧️ cloud rain','⛈️ thunder','🌩️ lightning cloud','🌨️ snow','❄️ snowflake','☃️ snowman','⛄ snowman2','🌬️ wind','💨 dash','💧 droplet','💦 sweat drops','☔ umbrella rain','🌊 ocean','🌈 rainbow'],
+  '🍕':['🍏 green apple','🍎 apple','🍐 pear','🍊 orange','🍋 lemon','🍌 banana','🍉 watermelon','🍇 grapes','🍓 strawberry','🫐 blueberry','🍈 melon','🍒 cherries','🍑 peach','🥭 mango','🍍 pineapple','🥥 coconut','🥝 kiwi','🍅 tomato','🍆 eggplant','🥑 avocado','🥦 broccoli','🥬 leafy','🥒 cucumber','🌶 hot pepper','🫑 bell pepper','🌽 corn','🥕 carrot','🫒 olive','🧄 garlic','🧅 onion','🥔 potato','🍠 sweet potato','🫚 ginger','🫘 beans','🥐 croissant','🥯 bagel','🍞 bread','🥖 baguette','🥨 pretzel','🧀 cheese','🥚 egg','🍳 cooking','🧈 butter','🥞 pancakes','🧇 waffle','🥓 bacon','🥩 steak','🍗 poultry','🍖 meat','🦴 bone','🌭 hotdog','🍔 burger','🍟 fries','🍕 pizza','🫓 flatbread','🥪 sandwich','🥙 stuffed','🧆 falafel','🌮 taco','🌯 burrito','🫔 tamale','🥗 salad','🥘 paella','🫕 fondue','🥫 canned','🍝 spaghetti','🍜 ramen','🍲 stew','🍛 curry','🍣 sushi','🍱 bento','🥟 dumpling','🦪 oyster','🍤 fried shrimp','🍙 rice ball','🍚 rice','🍘 rice cracker','🍥 fish cake','🥠 fortune cookie','🥮 moon cake','🍢 oden','🍡 dango','🍧 shaved ice','🍨 ice cream','🍦 soft ice cream','🥧 pie','🧁 cupcake','🍰 cake','🎂 birthday','🍮 custard','🍭 lollipop','🍬 candy','🍫 chocolate','🍿 popcorn','🍩 donut','🍪 cookie','🌰 chestnut','🥜 peanuts','🍯 honey','🥛 milk','🍼 baby bottle','☕️ coffee','🍵 tea','🧃 juice box','🥤 cup straw','🧋 bubble tea','🍶 sake','🍺 beer','🍻 beers','🥂 champagne','🍷 wine','🥃 tumbler','🍸 cocktail','🍹 tropical','🧉 mate','🍾 bottle'],
+  '⚽':['⚽ soccer','🏀 basketball','🏈 football','⚾ baseball','🥎 softball','🎾 tennis','🏐 volleyball','🏉 rugby','🥏 frisbee','🎱 pool','🪀 yo-yo','🏓 ping pong','🏸 badminton','🏒 hockey','🏑 field hockey','🥍 lacrosse','🏏 cricket','🪃 boomerang','🥅 goal','⛳ golf','🪁 kite','🏹 bow','🎣 fishing','🤿 diving','🥊 boxing','🥋 martial arts','🎽 running shirt','🛹 skateboard','🛼 roller skate','🛷 sled','⛸ ice skate','🥌 curling','🎿 ski','⛷ skier','🏂 snowboarder','🪂 parachute','🏋️ lifter','🤼 wrestlers','🤸 cartwheel','⛹️ ball','🤺 fencer','🏇 horse racing','🧘 yoga','🏄 surfer','🏊 swimmer','🤽 water polo','🚣 rowboat','🧗 climber','🚵 mountain biker','🚴 cyclist','🏆 trophy','🥇 gold','🥈 silver','🥉 bronze','🏅 medal','🎖 military medal','🏵 rosette','🎗 reminder ribbon','🎫 ticket','🎟 admission','🎪 circus','🤹 juggler','🎭 performing','🩰 ballet','🎨 art','🎬 clapper','🎤 mic','🎧 headphone','🎼 musical score','🎹 piano','🥁 drum','🪘 long drum','🎷 sax','🎺 trumpet','🪗 accordion','🎸 guitar','🪕 banjo','🎻 violin','🎲 game die','♟ chess','🎯 direct hit','🎳 bowling','🎮 video game','🎰 slot','🧩 puzzle'],
+  '💡':['⌚ watch','📱 phone','📲 phone arrow','💻 laptop','⌨️ keyboard','🖥 desktop','🖨 printer','🖱 mouse','🖲 trackball','🕹 joystick','🗜 compression','💽 minidisc','💾 floppy','💿 cd','📀 dvd','📼 vhs','📷 camera','📸 camera flash','📹 video camera','🎥 movie camera','📽 film projector','🎞 film frames','📞 telephone receiver','☎️ telephone','📟 pager','📠 fax','📺 tv','📻 radio','🎙 studio mic','🎚 level slider','🎛 control knobs','🧭 compass','⏱ stopwatch','⏲ timer','⏰ alarm','🕰 mantelpiece','⌛ hourglass','⏳ hourglass flowing','📡 satellite antenna','🔋 battery','🔌 electric plug','💡 light bulb','🔦 flashlight','🕯 candle','🪔 diya','🧯 fire extinguisher','🛢 oil drum','💸 money with wings','💵 dollar','💴 yen','💶 euro','💷 pound','🪙 coin','💰 money bag','💳 credit card','💎 gem','⚖️ balance','🧰 toolbox','🪛 screwdriver','🔧 wrench','🔨 hammer','⚒ hammer pick','🛠 hammer wrench','⛏ pick','🪚 saw','🔩 nut and bolt','⚙️ gear','🪤 mouse trap','🧱 brick','⛓ chains','🧲 magnet','🔫 pistol','💣 bomb','🧨 firecracker','🪓 axe','🔪 kitchen knife','🗡 dagger','⚔️ crossed swords','🛡 shield','🚬 cigarette','⚰️ coffin','🪦 headstone','⚱️ urn','🏺 amphora','🔮 crystal ball','📿 prayer beads','🧿 nazar','💈 barber','⚗️ alembic','🔭 telescope','🔬 microscope','🕳 hole','🩹 adhesive bandage','🩺 stethoscope','💊 pill','💉 syringe','🩸 drop of blood','🧬 dna','🦠 microbe','🧫 petri dish','🧪 test tube','🌡 thermometer','🧹 broom','🧺 basket','🧻 roll of paper','🚽 toilet','🚰 potable water','🚿 shower','🛁 bathtub','🛀 bath','🧼 soap','🪥 toothbrush','🧽 sponge','🪣 bucket','🧴 lotion','🛎 bellhop','🔑 key','🗝 old key','🚪 door','🪑 chair','🛋 couch','🛏 bed','🛌 sleeping bed','🧸 teddy','🪆 nesting dolls','🖼 framed picture','🪞 mirror','🪟 window','🛍 shopping bags','🛒 shopping cart','🎁 gift','🎈 balloon','🎏 flags','🎀 ribbon','🪄 magic wand','🪅 pinata','🎊 confetti','🎉 party','🎎 dolls','🏮 red lantern','🎐 wind chime','🧧 red envelope'],
   '❤️':['❤️ red heart','🧡 orange heart','💛 yellow heart','💚 green heart','💙 blue heart','💜 purple heart','🖤 black heart','🤍 white heart','🤎 brown heart','💔 broken heart','💕 two hearts','💞 revolving','💓 beating','💗 growing','💖 sparkling','💘 arrow heart','💝 gift heart','💟 decoration','☮️ peace','✝️ cross','☯️ yin yang','♻️ recycle','🆗 ok','🆒 cool','🆕 new','🔴 red circle','🟠 orange circle','🟡 yellow circle','🟢 green circle','🔵 blue circle','🟣 purple circle','⚫ black circle','⚪ white circle','⬛ black square','⬜ white square','🔶 diamond','🔷 diamond blue','🔺 triangle up','🔻 triangle down','🌐 globe','💤 sleep','💢 anger','💥 boom','💫 dizzy','💦 sweat','💨 dash','🕐 clock']
 };
 const ECATS=Object.keys(EMOJI);
@@ -804,7 +1228,7 @@ function renderSlackmojis(q){
   if(slackmojisError)g.appendChild(mk('div','slackmoji-status',slackmojisError));
 }
 
-function ins(t){const ta=$('#ta');ta.value+=t;grow();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
+function ins(t){const ta=$('#ta');ta.value+=t;grow();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);closePanels()}
 
 /* GIF search — Giphy */
 function gifMsg(html,action){
@@ -822,8 +1246,8 @@ function toggleGifFavorite(u){
 }
 function gifCell(u){
   const card=mk('div','gif-card');
-  const i=mk('img');i.src=u.thumb;i.loading='lazy';i.alt='GIF preview';
-  i.onclick=()=>{sendImage(u.full);closePanels()};
+  const i=mk('img');i.src=u.thumb;i.loading='lazy';i.alt='GIF preview';i.referrerPolicy='no-referrer';i.decoding='async';
+  i.onclick=()=>{sendImage(u.full);closePanels();clearPending()};
   const star=mk('button','gif-star',isGifFavorite(u)?'★':'☆');star.title=isGifFavorite(u)?'Remove favorite':'Favorite GIF';star.classList.toggle('saved',isGifFavorite(u));star.onclick=e=>{e.stopPropagation();toggleGifFavorite(u)};
   card.append(i,star);return card;
 }
@@ -856,7 +1280,13 @@ async function gifFetch(){
     if(gif.q)p.set('q',gif.q);
     const r=await fetch(base+'?'+p);if(!r.ok)throw new Error('GIPHY returned HTTP '+r.status);
     const j=await r.json();
-    (j.data||[]).forEach(x=>{const im=x.images||{},t=im.fixed_width_small||im.fixed_width,f=im.downsized_medium||im.fixed_width;if(t&&t.url)urls.push({thumb:t.url,full:(f&&f.url)||t.url})});
+    (j.data||[]).forEach(x=>{
+      const im=x.images||{};
+      // Prefer reliable animated GIF sources
+      const t=im.fixed_width||im.fixed_height||im.preview_gif||im.downsized_small;
+      const f=im.downsized_medium||im.downsized||im.fixed_height||im.original||t;
+      if(t&&t.url)urls.push({thumb:t.url,full:(f&&f.url)||t.url});
+    });
     gif.pos+=24;const total=(j.pagination&&j.pagination.total_count)||0;next=!!((j.data||[]).length===24&&(!total||gif.pos<total));
   }catch(e){fail=e}
   if(gen!==gif.gen)return;gif.loading=false;
@@ -867,6 +1297,337 @@ async function gifFetch(){
 function openGifPanel(){const p=$('#gifPanel'),on=p.classList.contains('show');closePanels();if(on)return;p.classList.add('show');setGifTab('discover');$('#gSearch').focus()}
 
 function closePanels(){['#emojiPanel','#gifPanel'].forEach(s=>$(s).classList.remove('show'))}
+
+/* ===== SYSTEM MESSAGES (rate-limited) ===== */
+const sysFlood={last:0,minGap:8000}; // at least 8s between system messages from this client
+function postSystem(text){
+  if(!st.db||!st.me)return;
+  const now=Date.now();
+  if(now-sysFlood.last<sysFlood.minGap)return;
+  sysFlood.last=now;
+  const m={id:uid(),uid:'system',name:'system',ts:now,text,system:true};
+  put(m); // don't upsert locally first — let firebase push it to everyone including us
+}
+function postSystemForce(text){
+  // Admin / important events can bypass soft client gap but still share the same path
+  if(!st.db||!st.me)return;
+  const m={id:uid(),uid:'system',name:'system',ts:Date.now(),text,system:true};
+  put(m);
+}
+
+/* Timed mutes */
+function isMuted(uid){
+  const rec=st.mutedMap&&st.mutedMap.get(uid);
+  if(!rec)return false;
+  if(rec.until&&Date.now()>rec.until){st.mutedMap.delete(uid);return false}
+  return true;
+}
+function muteUserFor(m,minutes){
+  if(!isAdmin()||!st.db)return;
+  const until=minutes?Date.now()+minutes*60000:null;
+  const rec={name:m.name,by:st.me.name,until,ts:Date.now()};
+  st.db.ref('muted/'+m.uid).set(rec);
+  st.mutedMap.set(m.uid,rec);
+  const label=minutes?(minutes<60?minutes+'m':(minutes/60)+'h'):'permanently';
+  postSystemForce(m.name+' was muted '+label+' by '+st.me.name);
+}
+function unmuteUser(uid,name){
+  if(!isAdmin()||!st.db)return;
+  st.db.ref('muted/'+uid).remove();
+  st.mutedMap.delete(uid);
+  postSystemForce((name||'Someone')+' was unmuted by '+st.me.name);
+}
+
+/* Profile view / edit helpers */
+const profileCache=new Map();
+async function fetchProfile(uid,name){
+  if(profileCache.has(uid))return profileCache.get(uid);
+  // Prefer live presence data
+  const pres=st.people.get(uid);
+  let prof={name:name||'?',color:'#555',pfp:null,bio:'',favEmoji:'',gallery:[],uid};
+  if(pres){prof.color=pres.color||prof.color;prof.pfp=pres.pfp||null;prof.name=pres.name||name}
+  if(st.me&&uid===st.me.id){
+    prof={...prof,name:st.me.name,color:st.me.color,pfp:st.me.pfp,bio:st.me.bio||'',favEmoji:st.me.favEmoji||'',gallery:st.me.gallery||[]};
+  }else if(st.db){
+    try{
+      // Try account by name key
+      const key=accountKey(name||'');
+      const snap=await st.db.ref('accounts/'+key).once('value');
+      if(snap.exists()){
+        const p=(snap.val().profile)||{};
+        prof.bio=p.bio||'';prof.favEmoji=p.favEmoji||'';prof.gallery=p.gallery||[];
+        if(p.pfp)prof.pfp=p.pfp;if(p.color)prof.color=p.color;
+      }
+    }catch(e){}
+  }
+  profileCache.set(uid,prof);
+  return prof;
+}
+async function openProfile(uid,name){
+  const prof=await fetchProfile(uid,name);
+  paintPfp($('#profPfp'),prof);
+  $('#profName').textContent=prof.name+(prof.favEmoji?' '+prof.favEmoji:'');
+  $('#profMeta').textContent=uid===st.me.id?'Your profile':'Member';
+  $('#profBio').textContent=prof.bio||'No bio yet.';
+  $('#profFav').textContent=prof.favEmoji?('Favorite: '+prof.favEmoji):'';
+  const gal=$('#profGallery');gal.innerHTML='';
+  (prof.gallery||[]).forEach(src=>{
+    const im=mk('img');im.src=src;im.onclick=()=>{$('#lbImg').src=src;$('#lb').classList.add('show')};
+    gal.appendChild(im);
+  });
+  const acts=$('#profActions');acts.innerHTML='';
+  if(isAdmin()&&uid!==st.me.id){
+    const mkBtn=(label,fn)=>{const b=mk('button','sbtn',label);b.onclick=fn;acts.appendChild(b)};
+    mkBtn('Mute 10m',()=>{muteUserFor({uid,name:prof.name},10);$('#profileModal').classList.remove('show')});
+    mkBtn('Mute 1h',()=>{muteUserFor({uid,name:prof.name},60);$('#profileModal').classList.remove('show')});
+    mkBtn('Mute 24h',()=>{muteUserFor({uid,name:prof.name},1440);$('#profileModal').classList.remove('show')});
+    mkBtn('Mute forever',()=>{muteUserFor({uid,name:prof.name},null);$('#profileModal').classList.remove('show')});
+    if(isMuted(uid))mkBtn('Unmute',()=>{unmuteUser(uid,prof.name);$('#profileModal').classList.remove('show')});
+    const ban=mk('button','sbtn danger','Ban');ban.onclick=()=>{banUser({uid,name:prof.name});$('#profileModal').classList.remove('show')};acts.appendChild(ban);
+  }
+  $('#profileModal').classList.add('show');
+}
+function renderSetGallery(){
+  const el=$('#setGallery');el.innerHTML='';
+  (st.me.gallery||[]).forEach((src,i)=>{
+    const wrap=mk('div','att-item');
+    const im=mk('img');im.src=src;wrap.appendChild(im);
+    const x=mk('button',null,'✕');x.onclick=()=>{st.me.gallery.splice(i,1);renderSetGallery()};
+    wrap.appendChild(x);el.appendChild(wrap);
+  });
+}
+
+/* Reading presence (rate-limited system line) */
+let lastReadPing=0;
+function maybeReadingPing(){
+  if(!st.me||!st.db)return;
+  const now=Date.now();
+  if(now-lastReadPing<120000)return; // at most once per 2 minutes
+  const l=$('#msgs');
+  if(!l)return;
+  const nearBottom=l.scrollHeight-l.scrollTop-l.clientHeight<160;
+  if(!nearBottom)return;
+  lastReadPing=now;
+  // Soft system line — only if room is somewhat active
+  if(st.people.size>1)postSystem(st.me.name+' is reading the chat');
+}
+
+/* ===== PASSKEY GATE ===== */
+const PASSKEY='cat123';
+function checkPasskey(){
+  if(sessionStorage.getItem('catroom.pass')==='ok'){
+    $('#passGate').classList.add('hide');
+    $('#wrap').style.display='';
+    return true;
+  }
+  return false;
+}
+function tryPasskey(){
+  const v=$('#passInput').value.trim();
+  if(v===PASSKEY){
+    sessionStorage.setItem('catroom.pass','ok');
+    $('#passGate').classList.add('hide');
+    $('#wrap').style.display='';
+    $('#passErr').textContent='';
+  }else{
+    $('#passErr').textContent='Wrong passkey. Try again.';
+    $('#passInput').value='';
+    $('#passInput').focus();
+  }
+}
+
+/* ===== USER MENU (admin) ===== */
+function showUserMenu(e,m){
+  const menu=$('#userMenu');
+  menu.innerHTML='';
+  const add=(label,cls,fn)=>{
+    const b=mk('button',cls,label);b.onclick=()=>{menu.classList.remove('show');fn()};menu.appendChild(b);
+  };
+  add(m.name,'',()=>openProfile(m.uid,m.name));
+  menu.appendChild(mk('div','sep'));
+  if(isAdmin()){
+    add('Mute 10 minutes','',()=>muteUserFor(m,10));
+    add('Mute 1 hour','',()=>muteUserFor(m,60));
+    add('Mute 24 hours','',()=>muteUserFor(m,1440));
+    add('Mute forever','',()=>muteUserFor(m,null));
+    if(isMuted(m.uid))add('Unmute','',()=>unmuteUser(m.uid,m.name));
+    menu.appendChild(mk('div','sep'));
+    add('Ban user','danger',()=>banUser(m));
+    add('Kick from voice','',()=>kickFromVoice(m));
+  }
+  menu.classList.add('show');
+  const x=Math.min(e.clientX,window.innerWidth-200);
+  const y=Math.min(e.clientY,window.innerHeight-220);
+  menu.style.left=x+'px';menu.style.top=y+'px';
+}
+function hideUserMenu(){$('#userMenu').classList.remove('show')}
+document.addEventListener('click',e=>{if(!e.target.closest('#userMenu')&&!e.target.closest('.av'))hideUserMenu()});
+
+function banUser(m){
+  if(!isAdmin()||!st.db)return;
+  if(!confirm('Ban '+m.name+'? They will not be able to send messages.'))return;
+  st.db.ref('banned/'+m.uid).set({name:m.name,by:st.me.name,ts:Date.now()});
+  st.banned.add(m.uid);
+  st.db.ref('presence/'+m.uid).remove();
+  postSystemForce(m.name+' was banned by '+st.me.name);
+}
+function kickFromVoice(m){
+  if(!st.db)return;
+  st.db.ref('voice/'+m.uid).remove();
+  postSystemForce(m.name+' was kicked from voice');
+}
+
+/* ===== MENTIONS / PINGS ===== */
+function maybeNotifyMention(m){
+  if(!st.me||m.uid===st.me.id)return;
+  const re=new RegExp('@'+st.me.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
+  if(!re.test(m.text||''))return;
+  try{
+    if(Notification.permission==='granted'){
+      new Notification('Catroom · '+m.name,{body:m.text.slice(0,120),icon:m.pfp||undefined});
+    }else if(Notification.permission!=='denied'){
+      Notification.requestPermission();
+    }
+  }catch(e){}
+}
+
+/* ===== VOICE CHANNEL (Discord-style replica) ===== */
+const voice={
+  joined:false, muted:false, deafened:false, cam:false, sharing:false,
+  localStream:null, screenStream:null, audioCtx:null
+};
+function updateVoiceUI(){
+  $('#voiceBtn').classList.toggle('on',voice.joined);
+  $('#vStatus').textContent=voice.joined?'Connected · live':'Not connected';
+  $('#vMute').classList.toggle('active',voice.muted);
+  $('#vMute').textContent=voice.muted?'🔇':'🎤';
+  $('#vDeaf').classList.toggle('active',voice.deafened);
+  $('#vDeaf').textContent=voice.deafened?'🙉':'🎧';
+  $('#vCam').classList.toggle('active',voice.cam);
+  $('#vShare').classList.toggle('active',voice.sharing);
+  $('#vPreview').classList.toggle('show',voice.cam||voice.sharing);
+  renderVoiceList();
+}
+function renderVoiceList(){
+  const el=$('#vList');el.innerHTML='';
+  const now=Date.now();
+  const list=[...st.voice.entries()].filter(([id,v])=>now-(v.ts||0)<25000);
+  if(!list.length){
+    el.innerHTML='<div style="padding:16px;text-align:center;color:var(--dim2);font-size:12px">No one is in voice yet</div>';
+    return;
+  }
+  list.forEach(([id,v])=>{
+    const row=mk('div','vuser');
+    const av=mk('div','vav');
+    av.style.background=v.color||'#555';
+    if(v.pfp){const i=mk('img');i.src=v.pfp;av.appendChild(i)}
+    else av.textContent=initial(v.name);
+    if(isMyCats(v.name))av.classList.add('ears');
+    row.appendChild(av);
+    row.appendChild(mk('div','vname',esc(v.name)+(id===st.me.id?' (you)':'')));
+    const icons=mk('div','vicons');
+    if(v.muted)icons.appendChild(document.createTextNode('🔇'));
+    if(v.deafened)icons.appendChild(document.createTextNode('🙉'));
+    if(v.cam)icons.appendChild(document.createTextNode('📷'));
+    if(v.sharing)icons.appendChild(document.createTextNode('🖥️'));
+    row.appendChild(icons);
+    el.appendChild(row);
+  });
+}
+function joinVoice(){
+  // Must stay synchronous from the click handler so mobile browsers show the permission prompt
+  if(voice.joined){
+    $('#voicePanel').classList.toggle('show');
+    return;
+  }
+  if(!window.isSecureContext){
+    alert('Voice needs HTTPS (or localhost). Open the site over a secure connection.');
+    return;
+  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    alert('Voice is not supported in this browser. Try Safari or Chrome.');
+    return;
+  }
+  const isTouch='ontouchstart' in window||navigator.maxTouchPoints>0;
+  // Call getUserMedia immediately inside the user gesture
+  navigator.mediaDevices.getUserMedia({
+    audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},
+    video:false
+  }).then(stream=>{
+    voice.localStream=stream;
+    voice.joined=true;voice.muted=false;voice.deafened=false;
+    publishVoiceState();
+    updateVoiceUI();
+    $('#voicePanel').classList.add('show');
+    $('#vShare').style.display=isTouch?'none':'';
+    postSystem(st.me.name+' joined voice');
+  }).catch(e=>{
+    const msg=e&&e.name==='NotAllowedError'
+      ?'Microphone permission was blocked. On iPhone: Settings → Safari → Microphone, or tap the aA icon in the address bar → Website Settings.'
+      :(e&&e.name==='NotFoundError'?'No microphone found.':'Could not access the microphone ('+(e&&e.name||'error')+').');
+    alert(msg);
+  });
+}
+function leaveVoice(){
+  if(voice.localStream){voice.localStream.getTracks().forEach(t=>t.stop());voice.localStream=null}
+  if(voice.screenStream){voice.screenStream.getTracks().forEach(t=>t.stop());voice.screenStream=null}
+  const vid=$('#vLocal');if(vid.srcObject){vid.srcObject=null}
+  const was=voice.joined;
+  voice.joined=false;voice.cam=false;voice.sharing=false;voice.muted=false;voice.deafened=false;
+  if(st.db&&st.me)st.db.ref('voice/'+st.me.id).remove();
+  updateVoiceUI();
+  $('#voicePanel').classList.remove('show');
+  if(was&&st.me)postSystem(st.me.name+' left voice');
+}
+function publishVoiceState(){
+  if(!st.db||!st.me||!voice.joined)return;
+  st.db.ref('voice/'+st.me.id).set({
+    name:st.me.name,color:st.me.color,pfp:st.me.pfp||null,
+    muted:voice.muted,deafened:voice.deafened,cam:voice.cam,sharing:voice.sharing,
+    ts:Date.now()
+  });
+}
+function toggleMute(){
+  if(!voice.joined)return;
+  voice.muted=!voice.muted;
+  if(voice.localStream)voice.localStream.getAudioTracks().forEach(t=>t.enabled=!voice.muted);
+  publishVoiceState();updateVoiceUI();
+}
+function toggleDeaf(){
+  if(!voice.joined)return;
+  voice.deafened=!voice.deafened;
+  // Deafen also mutes outgoing for realism
+  if(voice.deafened){voice.muted=true;if(voice.localStream)voice.localStream.getAudioTracks().forEach(t=>t.enabled=false)}
+  publishVoiceState();updateVoiceUI();
+}
+async function toggleCam(){
+  if(!voice.joined)return;
+  if(voice.cam){
+    if(voice.localStream)voice.localStream.getVideoTracks().forEach(t=>{t.stop();voice.localStream.removeTrack(t)});
+    voice.cam=false;$('#vLocal').srcObject=voice.sharing?voice.screenStream:null;
+  }else{
+    try{
+      const vs=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+      vs.getVideoTracks().forEach(t=>voice.localStream.addTrack(t));
+      voice.cam=true;$('#vLocal').srcObject=voice.localStream;
+    }catch(e){alert('Camera permission denied or unavailable.');return}
+  }
+  publishVoiceState();updateVoiceUI();
+}
+async function toggleShare(){
+  if(!voice.joined)return;
+  if(voice.sharing){
+    if(voice.screenStream){voice.screenStream.getTracks().forEach(t=>t.stop());voice.screenStream=null}
+    voice.sharing=false;$('#vLocal').srcObject=voice.cam?voice.localStream:null;
+  }else{
+    try{
+      voice.screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+      voice.screenStream.getVideoTracks()[0].onended=()=>{voice.sharing=false;publishVoiceState();updateVoiceUI();$('#vLocal').srcObject=voice.cam?voice.localStream:null};
+      voice.sharing=true;$('#vLocal').srcObject=voice.screenStream;
+    }catch(e){return} // user cancelled
+  }
+  publishVoiceState();updateVoiceUI();
+}
 
 /* boot */
 let accountCheckToken=0;
@@ -919,9 +1680,16 @@ async function authenticateName(name,password,confirmation){
     const profile=record.profile||{};
     st.me.pfp=profile.pfp||null;
     st.me.color=profile.color||COLORS[0];
+    st.me.bio=profile.bio||'';
+    st.me.favEmoji=profile.favEmoji||'';
+    st.me.gallery=Array.isArray(profile.gallery)?profile.gallery:[];
+    // Restore stable uid so old messages stay "yours"
+    if(profile.uid)st.me.id=profile.uid;
+    else{
+      try{await ref.update({profile:{...profile,uid:st.me.id}})}catch(e){}
+    }
     return;
   }
-  if(password.length<6)throw new Error('Use a password with at least 6 characters.');
   if(password!==confirmation){
     $('#obConfirm').style.display='block';$('#obConfirmLabel').style.display='block';
     $('#obAuthStatus').textContent='New username: repeat your password to finish registering.';
@@ -929,19 +1697,37 @@ async function authenticateName(name,password,confirmation){
   }
   const salt=uid()+uid(),hash=await derivePassword(password,salt);
   const result=await ref.transaction(current=>{
-    if(current===null)return {salt,hash,createdAt:Date.now(),version:1};
+    if(current===null)return {salt,hash,createdAt:Date.now(),version:1,profile:{uid:st.me.id,color:COLORS[0],pfp:null,bio:'',favEmoji:'',gallery:[]}};
     return;
   });
   if(!result.committed){
     const current=result.snapshot.val(),check=await derivePassword(password,current.salt);
     if(check!==current.hash)throw new Error('Someone registered this username first. Enter its password instead.');
-    const profile=current.profile||{};st.me.pfp=profile.pfp||null;st.me.color=profile.color||COLORS[0];
-  }else{st.me.pfp=null;st.me.color=COLORS[0]}
+    const profile=current.profile||{};
+    st.me.pfp=profile.pfp||null;
+    st.me.color=profile.color||COLORS[0];
+    st.me.bio=profile.bio||'';
+    st.me.favEmoji=profile.favEmoji||'';
+    st.me.gallery=Array.isArray(profile.gallery)?profile.gallery:[];
+    if(profile.uid)st.me.id=profile.uid;
+  }else{
+    st.me.pfp=null;st.me.color=COLORS[0];st.me.bio='';st.me.favEmoji='';st.me.gallery=[];
+  }
 }
 function boot(){
+  // Passkey first
+  if(!checkPasskey()){
+    $('#passInput').focus();
+    $('#passGo').onclick=tryPasskey;
+    $('#passInput').onkeydown=e=>{if(e.key==='Enter')tryPasskey()};
+  }
+
   st.me=S.me||null;
-  if(!st.me)st.me={id:uid(),name:'',pfp:null,color:COLORS[0]};
+  if(!st.me)st.me={id:uid(),name:'',pfp:null,color:COLORS[0],bio:'',favEmoji:'',gallery:[]};
   if(!st.me.id)st.me.id=uid();
+  if(!st.me.gallery)st.me.gallery=[];
+  if(st.me.bio==null)st.me.bio='';
+  if(st.me.favEmoji==null)st.me.favEmoji='';
   $('#obName').value=st.me.name||'';
   $('#obPass').value='';$('#obConfirm').value='';
   buildColors($('#obCol'));paintPfp($('#obPfp'),st.me);
@@ -972,10 +1758,24 @@ function boot(){
   $('#obConfirm').onkeydown=e=>{if(e.key==='Enter')$('#obGo').click()};
   if(st.me.name)setTimeout(inspectAccountName,180);
   else setTimeout(()=>$('#obName').focus(),220);
+
+  // Voice controls — keep handler direct so mobile permission prompt works
+  $('#voiceBtn').onclick=()=>joinVoice();
+  $('#vMute').onclick=toggleMute;
+  $('#vDeaf').onclick=toggleDeaf;
+  $('#vCam').onclick=toggleCam;
+  $('#vShare').onclick=toggleShare;
+  $('#vLeave').onclick=leaveVoice;
 }
 function start(){
-  loadLocal();renderAll();
+  // Show cached messages instantly so there's never a blank "nothing here" flash
+  loadLocal();
+  renderAll();
+  // Force bottom immediately
+  requestAnimationFrame(()=>{const l=$('#msgs');if(l)l.scrollTop=l.scrollHeight});
   startFirebase().catch(()=>setStatus('off','failed'));
+  // Request notification permission for @mentions
+  try{if(Notification.permission==='default')Notification.requestPermission()}catch(e){}
 }
 
 /* fullscreen */
@@ -1050,6 +1850,9 @@ app.addEventListener('drop',e=>{e.preventDefault();$('#dragover').classList.remo
 $('#msgs').addEventListener('scroll',()=>{
   const l=$('#msgs');
   $('#jump').classList.toggle('show',l.scrollHeight-l.scrollTop-l.clientHeight>320);
+  // Load older messages when user scrolls near the top
+  if(l.scrollTop<120)loadOlderMessages();
+  maybeReadingPing();
 });
 $('#jump').onclick=()=>{const l=$('#msgs');l.scrollTop=l.scrollHeight};
 document.addEventListener('keydown',e=>{
@@ -1058,11 +1861,29 @@ document.addEventListener('keydown',e=>{
 $('#lb').onclick=()=>$('#lb').classList.remove('show');
 $('#btnPin').onclick=()=>{const p=$('#pins');p.dataset.force=p.dataset.force==='0'?'1':'0';renderPins()};
 $('#btnSet').onclick=()=>{
-  $('#setName').value=st.me.name;
+  $('#setName').value=st.me.name||'';
+  $('#setBio').value=st.me.bio||'';
+  $('#setFavEmoji').value=st.me.favEmoji||'';
   buildColors($('#setCol'));
   paintPfp($('#setPfp'),st.me);
+  if(!st.me.gallery)st.me.gallery=[];
+  renderSetGallery();
   $('#set').classList.add('show');
 };
+$('#setGalleryAdd').onclick=()=>$('#galleryFile').click();
+$('#galleryFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';
+  if(!f||!f.type.startsWith('image/'))return;
+  if((st.me.gallery||[]).length>=3){alert('Max 3 profile images.');return}
+  try{
+    const src=await readImage(f,280,.7);
+    if(!st.me.gallery)st.me.gallery=[];
+    st.me.gallery.push(src);
+    renderSetGallery();
+  }catch(err){}
+};
+$('#profClose').onclick=()=>$('#profileModal').classList.remove('show');
+$('#profileModal').onclick=e=>{if(e.target.id==='profileModal')$('#profileModal').classList.remove('show')};
 $('#setUpload').onclick=()=>$('#pfpFile').click();
 $('#setClear').onclick=clearPfp;
 $('#setPfp').onclick=()=>$('#pfpFile').click();
@@ -1070,9 +1891,34 @@ $('#setClose').onclick=()=>$('#set').classList.remove('show');
 $('#saveProfile').onclick=async()=>{
   const n=$('#setName').value.trim();
   if(n)st.me.name=n;
+  st.me.bio=($('#setBio').value||'').slice(0,160);
+  st.me.favEmoji=($('#setFavEmoji').value||'').slice(0,8);
+  if(!st.me.gallery)st.me.gallery=[];
   S.me=st.me;saveS();pingPresence();
-  try{if(st.accountRef)await st.accountRef.update({profile:{pfp:st.me.pfp||null,color:st.me.color||COLORS[0]}})}catch(e){setStatus('off','profile save failed')}
-  $('#msgs').querySelectorAll('.row').forEach(r=>{const m=st.msgs.get(r.dataset.id);if(m&&m.uid===st.me.id)patchMsg(m)});
+  profileCache.delete(st.me.id);
+  const btn=$('#saveProfile');
+  const old=btn.textContent;
+  btn.textContent='saving…';btn.disabled=true;
+  try{
+    if(st.accountRef){
+      await st.accountRef.update({profile:{
+        pfp:st.me.pfp||null,
+        color:st.me.color||COLORS[0],
+        uid:st.me.id,
+        bio:st.me.bio||'',
+        favEmoji:st.me.favEmoji||'',
+        gallery:st.me.gallery||[]
+      }});
+      btn.textContent='saved ✓';
+    }else{
+      btn.textContent='saved locally';
+    }
+  }catch(e){
+    btn.textContent='save failed';
+    setStatus('off','profile save failed');
+  }
+  setTimeout(()=>{btn.textContent=old;btn.disabled=false},1200);
+  renderAll();
   $('#set').classList.remove('show');
 };
 $('#wipe').onclick=()=>{localStorage.removeItem(CACHE);st.msgs.clear();st.pins.clear();renderAll()};
