@@ -66,6 +66,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
 .row{display:flex;gap:10px;padding:2px 0;position:relative;align-items:flex-end;animation:pop .24s cubic-bezier(.3,1.3,.5,1);margin-top:9px}
 @keyframes pop{from{opacity:0;transform:translateY(7px) scale(.985)}}
 .row.grp{margin-top:2px}
+.row.noanim{animation:none!important}
 .row.grp .av,.row.grp .meta{display:none}
 .row.me{flex-direction:row-reverse}
 .av{width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:13px;font-weight:700;color:#0a0a12;overflow:hidden;margin-bottom:18px;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
@@ -757,6 +758,24 @@ footer{
   .row,.panel,.card,.ico,.send,.bub{animation:none!important;transition-duration:.01ms!important}
 }
 
+
+/* ===== Catroom conversations sidebar ===== */
+.workspace{display:flex;flex:1;min-height:0;position:relative;z-index:1}
+#roomSidebar{width:258px;flex:0 0 258px;display:flex;flex-direction:column;min-height:0;padding:18px 12px 12px;background:rgba(13,10,21,.72);border-right:1px solid rgba(255,255,255,.085);backdrop-filter:blur(28px)}
+.side-top,.side-section{display:flex;align-items:center;justify-content:space-between;padding:0 9px;margin:0 0 10px}
+.side-label,.side-section{font-size:9px;letter-spacing:1.25px;font-weight:800;color:#9d8ba9}
+.side-section{margin:20px 0 7px}.side-section button,.side-add{border:0;background:transparent;color:#c7b1d5;font-size:19px;cursor:pointer;border-radius:8px;width:25px;height:25px}.side-section button:hover,.side-add:hover{background:rgba(255,255,255,.1);color:white}
+.room-link{width:100%;display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid transparent;border-radius:12px;background:transparent;color:#c9bfd2;text-align:left;font:600 12px Inter;cursor:pointer;transition:.16s;margin:2px 0}
+.room-link:hover{background:rgba(255,255,255,.055);color:white}.room-link.active{background:linear-gradient(100deg,rgba(183,139,255,.2),rgba(255,159,207,.09));border-color:rgba(211,164,255,.18);color:#fff}
+.room-symbol{width:20px;height:20px;display:grid;place-items:center;border-radius:7px;background:rgba(255,255,255,.075);font-size:14px;color:#d8b7ff}.room-live-dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:#7ee8b5;box-shadow:0 0 10px #7ee8b577}
+.room-list{display:flex;flex-direction:column;gap:2px;min-height:0;overflow:auto}.room-list .room-link{font-weight:500;padding:8px 9px;font-size:11.5px}.room-avatar{width:23px;height:23px;flex:0 0 23px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#b58cff,#ff9fcf);color:#26152d;font-size:10px;font-weight:800}.room-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.room-unread{min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:#ff9fcf;color:#2b1427;font-size:9px;display:grid;place-items:center;font-weight:800}
+.side-bottom{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}.side-user{display:flex;align-items:center;gap:9px;padding:8px;border-radius:12px;background:rgba(255,255,255,.045)}.side-user-avatar{width:31px;height:31px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#b58cff,#ff9fcf);color:#26152d;font-weight:800;font-size:12px;overflow:hidden}.side-user-avatar img{width:100%;height:100%;object-fit:cover}.side-user-meta{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.side-user-meta b{font-size:11px;overflow:hidden;text-overflow:ellipsis}.side-user-meta small{font-size:9px;color:#9d8ba9}.side-user button{border:0;background:transparent;color:#bbaac7;font-size:17px;cursor:pointer}
+.chat-main{position:relative;display:flex;flex:1;min-width:0;min-height:0;flex-direction:column}#roomBar{min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:8px 24px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(17,13,27,.25)}#roomTitle{font:700 13px 'Space Grotesk';color:#fff}#roomSubtitle{font-size:10px;color:#9d8ba9;margin-top:3px}#roomActions{display:flex;gap:7px}#roomActions button{border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:7px 10px;background:rgba(255,255,255,.05);color:#e9ddec;font:600 10px Inter;cursor:pointer}#roomActions button:hover{background:rgba(255,255,255,.11)}
+#chat-main-placeholder{display:none}
+@media(max-width:760px){#roomSidebar{width:210px;flex-basis:210px;padding:13px 8px 9px}#roomBar{padding:8px 14px}}
+@media(max-width:560px){#roomSidebar{width:62px;flex-basis:62px;padding:12px 6px}#roomSidebar .side-label,#roomSidebar .side-section span,#roomSidebar .room-link>span:not(.room-symbol):not(.room-live-dot),#roomSidebar .side-user-meta,#roomSidebar .side-section button,#roomSidebar #newDm{display:inline-grid!important}#roomSidebar #newDmText{display:none!important}#roomSidebar .side-top{justify-content:center}#roomSidebar .room-link{justify-content:center;padding:10px 5px}#roomSidebar .room-symbol{width:29px;height:29px;font-size:17px}#roomSidebar .room-list .room-link{padding:6px 4px}#roomSidebar .room-avatar{width:30px;height:30px;flex-basis:30px}#roomSidebar .side-user{justify-content:center;padding:5px}#roomSidebar .side-user button{display:none}#roomBar{min-height:49px;padding:7px 10px}#msgs{padding:14px 10px 8px}}
+@media(prefers-reduced-motion:reduce){.room-link{transition:none}}
+
 </style>
 </head>
 <body>
@@ -798,7 +817,24 @@ footer{
       </button>
     </div>
   </header>
-
+  <div class="workspace">
+    <aside id="roomSidebar">
+      <div class="side-top"><div class="side-label">YOUR SPACE</div><button id="newDm" class="side-add" title="Start a direct message">＋</button></div>
+      <button class="room-link active" id="publicRoomBtn"><span class="room-symbol">#</span><span>Public chat</span></button>
+      <div class="side-section"><span>VOICE</span></div>
+      <button class="room-link" id="voiceRoomBtn"><span class="room-symbol">◖</span><span>Voice channel</span><span class="room-live-dot"></span></button>
+      <div class="side-section"><span>DIRECT MESSAGES</span><button id="newDmText">＋</button></div>
+      <div id="dmRooms" class="room-list"></div>
+      <div class="side-section"><span>GROUP CHATS</span><button id="newGroup">＋</button></div>
+      <div id="groupRooms" class="room-list"></div>
+      <div id="adminRoomsWrap" hidden>
+        <div class="side-section admin-section"><span>ADMIN · ALL CHATS</span></div>
+        <div id="adminRooms" class="room-list"></div>
+      </div>
+      <div class="side-bottom"><div class="side-user"><div class="side-user-avatar" id="sideAvatar">?</div><div class="side-user-meta"><b id="sideName">you</b><small>Catroom member</small></div><button id="sideSettings" title="Settings">⚙</button></div></div>
+    </aside>
+    <section class="chat-main">
+      <div id="roomBar"><div><div id="roomTitle"># Public chat</div><div id="roomSubtitle">Everyone in Catroom</div></div><div id="roomActions"></div></div>
   <div id="pins"><div class="pinhead"><span>Pinned</span><span id="pinCount"></span></div><div class="pinlist" id="pinList"></div></div>
 
   <div style="position:relative;flex:1;display:flex;min-height:0">
@@ -843,6 +879,8 @@ footer{
       <div class="ggrid" id="gGrid"></div>
     </div>
   </footer>
+    </section>
+  </div>
 
   <div class="dragover" id="dragover">drop to send</div>
 
@@ -900,7 +938,7 @@ footer{
       <input type="file" id="galleryFile" accept="image/*" hidden>
 
       <div class="divline"></div>
-      <div class="hint" style="margin:0 0 12px">Your profile is visible to everyone in the room.</div>
+      <div class="hint" style="margin:0 0 12px">Your profile is visible to everyone in the room. Private conversations are shown only in their participants' sidebar; the mycats admin account can review all conversations for moderation.</div>
       <div class="divline"></div>
       <div class="srow"><button class="sbtn danger" id="wipe">clear this device's cache</button></div>
     </div>
@@ -947,6 +985,7 @@ footer{
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 (function(){
 "use strict";
@@ -971,7 +1010,7 @@ const GIPHY_DEFAULT='OVJFTSAUGZKO7CJJhAyYELbb7RN02pni';
 const S=(()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}})();
 const saveS=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 
-const st={me:null,accountRef:null,msgs:new Map(),pins:new Set(),people:new Map(),
+const st={me:null,accountRef:null,auth:null,msgs:new Map(),pins:new Set(),people:new Map(),room:{id:'public',type:'public',name:'Public chat'},roomIndex:new Map(),msgListeners:[],unread:new Map(),
   typing:new Map(),custom:new Map(),db:null,fbApp:null,live:false,reply:null,lastDay:'',
   hb:null,last:null,banned:new Set(),voice:new Map(),pendingImages:[],mutedMap:new Map()};
 const gif={q:'',pos:0,loading:false,done:false,gen:0,tab:'discover'};
@@ -984,8 +1023,9 @@ const isAdmin=()=>!!st.me&&st.me.name.trim().toLowerCase()==='mycats';
 const isMyCats=n=>!!n&&n.trim().toLowerCase()==='mycats';
 const initial=n=>(n||'?').trim().charAt(0).toUpperCase()||'?';
 
-function loadLocal(){try{(JSON.parse(localStorage.getItem(CACHE))||[]).forEach(m=>{if(m&&m.id){st.msgs.set(m.id,m);if(m.pinned)st.pins.add(m.id)}})}catch(e){}}
-function saveLocal(){try{localStorage.setItem(CACHE,JSON.stringify([...st.msgs.values()].sort((a,b)=>a.ts-b.ts).slice(-600)))}catch(e){}}
+function roomCacheKey(){return st.room&&st.room.type!=='public'?CACHE+'.'+st.room.id:CACHE}
+function loadLocal(){try{(JSON.parse(localStorage.getItem(roomCacheKey()))||[]).forEach(m=>{if(m&&m.id){st.msgs.set(m.id,m);if(m.pinned)st.pins.add(m.id)}})}catch(e){}}
+function saveLocal(){try{localStorage.setItem(roomCacheKey(),JSON.stringify([...st.msgs.values()].sort((a,b)=>a.ts-b.ts).slice(-600)))}catch(e){}}
 
 function avatar(cls,obj){
   const d=mk('div',cls+(isMyCats(obj.name)?' ears':''));
@@ -1012,9 +1052,62 @@ function buildColors(el){
 }
 function setStatus(k,t){$('#dot').className='dot '+(k||'');$('#statusTxt').textContent=t}
 
-function put(m){if(st.db)st.db.ref('messages/'+m.id).set(m)}
-function del(id){if(st.db)st.db.ref('messages/'+id).remove()}
-function pingTyping(){if(st.db)st.db.ref('typing/'+st.me.id).set({name:st.me.name,ts:Date.now()})}
+function roomMessagesPath(){return st.room&&st.room.type!=='public'?'conversations/'+st.room.id+'/messages':'messages'}
+function put(m){if(st.db)st.db.ref(roomMessagesPath()+'/'+m.id).set(m)}
+function del(id){if(st.db)st.db.ref(roomMessagesPath()+'/'+id).remove()}
+function clearMessageListeners(){(st.msgListeners||[]).forEach(([ref,event,fn])=>ref.off(event,fn));st.msgListeners=[]}
+function listenRoomMessages(){
+  if(!st.db)return;
+  clearMessageListeners();
+  st.msgPage={oldest:null,loading:false,hasMore:true,ready:false};
+  const base=st.db.ref(roomMessagesPath()),query=base.orderByChild('ts');
+  query.limitToLast(30).once('value',snap=>{
+    const list=[];snap.forEach(c=>{const m=c.val();if(m&&m.id)list.push(m)});
+    list.sort((a,b)=>a.ts-b.ts);list.forEach(m=>{st.msgs.set(m.id,m);if(m.pinned)st.pins.add(m.id);if(!st.msgPage.oldest||m.ts<st.msgPage.oldest)st.msgPage.oldest=m.ts});
+    st.msgPage.ready=true;st.msgPage.hasMore=list.length>=30;saveLocal();renderAll();
+    requestAnimationFrame(()=>{const l=$('#msgs');if(l)l.scrollTop=l.scrollHeight});
+  });
+  const added=s=>{const m=s.val();if(m&&m.id&&!st.msgs.has(m.id))upsert(m)};
+  const changed=s=>{const m=s.val();if(m&&m.id)upsert(m)};
+  const removed=s=>removeMsg(s.key);
+  const live=query.limitToLast(1);live.on('child_added',added);base.on('child_changed',changed);base.on('child_removed',removed);
+  st.msgListeners=[[live,'child_added',added],[base,'child_changed',changed],[base,'child_removed',removed]];
+}
+function selectRoom(room){
+  if(!room||(!isAdmin()&&room.type!=='public'&&!(room.members&&room.members[st.me.id])))return;
+  st.room=room;st.msgs.clear();st.pins.clear();st.last=null;st.lastDay='';st.reply=null;clearReply();
+  $('#roomTitle').textContent=room.type==='public'?'# Public chat':(room.type==='dm'?'✉ '+(room.name||'Direct message'):'▦ '+(room.name||'Group chat'));
+  $('#roomSubtitle').textContent=room.type==='public'?'Everyone in Catroom':(room.type==='dm'?'Private conversation':'Private group · '+Object.keys(room.members||{}).length+' members');
+  $('#ta').placeholder=room.type==='public'?'Message everyone…':'Message '+(room.name||'this conversation')+'…';
+  $('#publicRoomBtn').classList.toggle('active',room.type==='public');
+  document.querySelectorAll('#dmRooms .room-link,#groupRooms .room-link,#adminRooms .room-link').forEach(x=>x.classList.toggle('active',x.dataset.room===room.id));
+  renderAll();if(st.db)listenRoomMessages();renderSidebar();
+}
+function renderSidebar(){
+  if(!st.me)return;
+  $('#sideName').textContent=st.me.name;const av=$('#sideAvatar');av.innerHTML='';av.style.background=st.me.color||'#b58cff';if(st.me.pfp){const im=mk('img');im.src=st.me.pfp;av.appendChild(im)}else av.textContent=initial(st.me.name);
+  const mine=[...st.roomIndex.values()].filter(r=>isAdmin()||(r.members&&r.members[st.me.id]));
+  const draw=(target,items)=>{const el=$(target);el.innerHTML='';items.forEach(r=>{const b=mk('button','room-link'+(st.room.id===r.id?' active':''));b.dataset.room=r.id;const a=mk('span','room-avatar',esc((r.name||'?').slice(0,1).toUpperCase()));const n=mk('span','room-name',esc(r.name||'Conversation'));b.append(a,n);const unread=st.unread.get(r.id)||0;if(unread){b.appendChild(mk('span','room-unread',String(Math.min(unread,99))))}b.onclick=()=>{st.unread.delete(r.id);selectRoom(r)};el.appendChild(b)})};
+  draw('#dmRooms',mine.filter(r=>r.type==='dm'));draw('#groupRooms',mine.filter(r=>r.type==='group'));
+  $('#adminRoomsWrap').hidden=!isAdmin();if(isAdmin())draw('#adminRooms', [...st.roomIndex.values()].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)));
+}
+async function createConversation(type){
+  if(!st.db)return alert('Connect to Catroom first.');
+  const raw=prompt(type==='dm'?'Enter the exact username to message:':'Enter usernames for the group, separated by commas:');if(!raw)return;
+  const names=[...new Set(raw.split(',').map(x=>x.trim()).filter(Boolean))];if(!names.length)return;
+  const members={[st.me.id]:true},memberNames={[st.me.id]:st.me.name};
+  for(const name of names){const snap=await st.db.ref('accounts/'+accountKey(name)).once('value');if(!snap.exists())return alert('Could not find username: '+name);const rec=snap.val(),profile=rec.profile||{};if(!profile.uid)return alert(name+' needs to sign in once before you can add them.');members[profile.uid]=true;memberNames[profile.uid]=name;}
+  const ids=Object.keys(members);if(type==='dm'&&ids.length!==2)return alert('A direct message needs one other person.');
+  if(type==='dm'){
+    const existing=[...st.roomIndex.values()].find(r=>r.type==='dm'&&Object.keys(r.members||{}).length===2&&ids.every(id=>r.members[id]));
+    if(existing){selectRoom(existing);return}
+  }
+  const name=type==='dm'?names[0]:(prompt('Name this group chat:','The group')||'Group chat').trim();
+  const ref=st.db.ref('conversations').push();const room={id:ref.key,type,name:name||'Group chat',createdBy:st.me.id,createdAt:Date.now(),members,memberNames};
+  await ref.set(room);st.roomIndex.set(room.id,room);renderSidebar();selectRoom(room);
+}
+
+function pingTyping(){if(st.db&&st.room.type==='public')st.db.ref('typing/'+st.me.id).set({name:st.me.name,ts:Date.now()})}
 function pingPresence(){
   if(!st.db||!st.me.name)return;
   st.db.ref('presence/'+st.me.id).set({name:st.me.name,color:st.me.color,pfp:st.me.pfp||null,ts:Date.now()});
@@ -1033,33 +1126,8 @@ async function startFirebase(){
     if(on){pingPresence();clearInterval(st.hb);st.hb=setInterval(pingPresence,12000)}
     else clearInterval(st.hb);
   });
-  // Paginated messages: load newest 30 first, then older on scroll up
-  st.msgPage={oldest:null,loading:false,hasMore:true,ready:false};
-  const msgRef=st.db.ref('messages').orderByChild('ts');
-  // Initial batch
-  msgRef.limitToLast(30).once('value',snap=>{
-    const list=[];
-    snap.forEach(c=>{const m=c.val();if(m&&m.id)list.push(m)});
-    list.sort((a,b)=>a.ts-b.ts);
-    list.forEach(m=>{
-      st.msgs.set(m.id,m);
-      if(m.pinned)st.pins.add(m.id);
-      if(!st.msgPage.oldest||m.ts<st.msgPage.oldest)st.msgPage.oldest=m.ts;
-    });
-    st.msgPage.ready=true;
-    st.msgPage.hasMore=list.length>=30;
-    saveLocal();
-    renderAll();
-    // Force scroll to bottom after initial load
-    requestAnimationFrame(()=>{const l=$('#msgs');l.scrollTop=l.scrollHeight});
-  });
-  // Live new messages
-  msgRef.limitToLast(1).on('child_added',s=>{
-    const m=s.val();
-    if(m&&m.id&&!st.msgs.has(m.id))upsert(m);
-  });
-  st.db.ref('messages').on('child_changed',s=>{const m=s.val();if(m&&m.id)upsert(m)});
-  st.db.ref('messages').on('child_removed',s=>removeMsg(s.key));
+  listenRoomMessages();
+  st.db.ref('conversations').on('value',snap=>{st.roomIndex.clear();snap.forEach(c=>{const r=c.val();if(r&&r.id)st.roomIndex.set(r.id,r)});renderSidebar()});
   st.db.ref('presence').on('child_added',s=>{st.people.set(s.key,s.val());renderPeople()});
   st.db.ref('presence').on('child_changed',s=>{st.people.set(s.key,s.val());renderPeople()});
   st.db.ref('presence').on('child_removed',s=>{st.people.delete(s.key);renderPeople()});
@@ -1067,9 +1135,9 @@ async function startFirebase(){
   st.db.ref('typing').on('child_removed',s=>{st.typing.delete(s.key);renderTyping()});
   st.db.ref('emojis').on('child_added',s=>{st.custom.set(s.key,s.val());if($('#emojiPanel').classList.contains('show'))renderEmoji()});
   st.db.ref('emojis').on('child_removed',s=>{st.custom.delete(s.key);if($('#emojiPanel').classList.contains('show'))renderEmoji()});
-  st.db.ref('voice').on('child_added',s=>{st.voice.set(s.key,s.val());renderVoiceList()});
-  st.db.ref('voice').on('child_changed',s=>{st.voice.set(s.key,s.val());renderVoiceList()});
-  st.db.ref('voice').on('child_removed',s=>{st.voice.delete(s.key);renderVoiceList()});
+  st.db.ref('voice').on('child_added',s=>{st.voice.set(s.key,s.val());renderVoiceList();syncVoicePeers()});
+  st.db.ref('voice').on('child_changed',s=>{st.voice.set(s.key,s.val());renderVoiceList();syncVoicePeers()});
+  st.db.ref('voice').on('child_removed',s=>{st.voice.delete(s.key);renderVoiceList();closeVoicePeer(s.key)});
   st.db.ref('banned').on('child_added',s=>{st.banned.add(s.key)});
   st.db.ref('banned').on('child_removed',s=>{st.banned.delete(s.key)});
   st.db.ref('muted').on('child_added',s=>{st.mutedMap.set(s.key,s.val())});
@@ -1084,9 +1152,18 @@ function upsert(m){
   st.msgs.set(m.id,m);
   if(m.pinned)st.pins.add(m.id);else st.pins.delete(m.id);
   saveLocal();
-  // Always re-render so messages stay correctly ordered by time
-  // (Firebase child events arrive in key order, not timestamp order)
-  renderAll();
+  if(had){
+    patchMsg(m);
+  }else{
+    // New messages are appended once. Rebuilding the entire chat made every
+    // existing message replay its entrance animation and could jerk the scroll.
+    if(!st.last||m.ts>=st.last.ts){
+      appendMsg(m,true);
+    }else{
+      renderAll();
+    }
+  }
+  renderPins();updateEmpty();
   if(!had)maybeNotifyMention(m);
 }
 function jumpToMessage(id){
@@ -1114,7 +1191,7 @@ async function loadOlderMessages(){
   const list=$('#msgs');
   const prevHeight=list.scrollHeight;
   try{
-    const snap=await st.db.ref('messages').orderByChild('ts').endAt(st.msgPage.oldest-1).limitToLast(30).once('value');
+    const snap=await st.db.ref(roomMessagesPath()).orderByChild('ts').endAt(st.msgPage.oldest-1).limitToLast(30).once('value');
     const batch=[];
     snap.forEach(c=>{const m=c.val();if(m&&m.id&&!st.msgs.has(m.id))batch.push(m)});
     batch.sort((a,b)=>a.ts-b.ts);
@@ -1221,13 +1298,14 @@ function msgNode(m){
   return row;
 }
 
-function appendMsg(m){
+function appendMsg(m,animate=true){
   const list=$('#msgs');
   const bottom=list.scrollHeight-list.scrollTop-list.clientHeight<180;
   const day=dayLabel(m.ts);
   if(day!==st.lastDay){st.lastDay=day;list.appendChild(mk('div','divider',esc(day)))}
   const prev=st.last;
   const node=msgNode(m);
+  if(!animate)node.classList.add('noanim');
   if(prev&&prev.uid===m.uid&&m.ts-prev.ts<3e5&&day===dayLabel(prev.ts))node.classList.add('grp');
   list.appendChild(node);
   st.last=m;
@@ -1243,7 +1321,7 @@ function renderAll(){
   const nearBottom=l.scrollHeight-l.scrollTop-l.clientHeight<220||l.scrollTop===0;
   l.innerHTML='';st.lastDay='';st.last=null;
   // Oldest at top, newest at bottom (classic chat)
-  [...st.msgs.values()].sort((a,b)=>a.ts-b.ts).forEach(appendMsg);
+  [...st.msgs.values()].sort((a,b)=>a.ts-b.ts).forEach(m=>appendMsg(m,false));
   renderPins();renderPeople();
   // Prefer bottom so you land on the latest messages
   if(nearBottom||!st.msgs.size||(st.msgPage&&!st.msgPage.ready)){
@@ -1340,7 +1418,7 @@ function send(){
   upsert(m);put(m);
   ta.value='';grow();clearReply();clearPending();
   closePanels();
-  if(st.db)st.db.ref('typing/'+st.me.id).remove();
+  if(st.db&&st.room.type==='public')st.db.ref('typing/'+st.me.id).remove();
 }
 function sendImage(src){
   // Used by GIF picker — still sends immediately as a single image message
@@ -1760,14 +1838,16 @@ function maybeNotifyMention(m){
 
 /* ===== VOICE CHANNEL (Discord-style replica) ===== */
 const voice={
-  joined:false, muted:false, deafened:false, cam:false, sharing:false,
-  localStream:null, screenStream:null, audioCtx:null
+  joined:false, listenOnly:false, muted:false, deafened:false, cam:false, sharing:false,
+  localStream:null, screenStream:null, audioCtx:null, peers:new Map(), signalRefs:new Map(), hb:null
 };
 function updateVoiceUI(){
   $('#voiceBtn').classList.toggle('on',voice.joined);
-  $('#vStatus').textContent=voice.joined?'Connected · live':'Not connected';
+  $('#vStatus').textContent=voice.joined?(voice.listenOnly?'Connected · listen-only':'Connected · live'):'Not connected';
   $('#vMute').classList.toggle('active',voice.muted);
-  $('#vMute').textContent=voice.muted?'🔇':'🎤';
+  $('#vMute').textContent=voice.listenOnly?'🚫':(voice.muted?'🔇':'🎤');
+  $('#vMute').disabled=!!voice.listenOnly;
+  $('#vMute').title=voice.listenOnly?'You joined without a microphone':'Mute microphone';
   $('#vDeaf').classList.toggle('active',voice.deafened);
   $('#vDeaf').textContent=voice.deafened?'🙉':'🎧';
   $('#vCam').classList.toggle('active',voice.cam);
@@ -1802,45 +1882,62 @@ function renderVoiceList(){
   });
 }
 function joinVoice(){
-  // Must stay synchronous from the click handler so mobile browsers show the permission prompt
-  if(voice.joined){
-    $('#voicePanel').classList.toggle('show');
-    return;
-  }
-  if(!window.isSecureContext){
-    alert('Voice needs HTTPS (or localhost). Open the site over a secure connection.');
-    return;
-  }
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    alert('Voice is not supported in this browser. Try Safari or Chrome.');
-    return;
-  }
+  if(voice.joined){$('#voicePanel').classList.toggle('show');return}
+  if(!window.isSecureContext){alert('Voice needs HTTPS (or localhost). Open the site over a secure connection.');return}
+  const useMic=window.confirm('Join with your microphone?\n\nOK = microphone on\nCancel = join listen-only (no microphone needed)');
   const isTouch='ontouchstart' in window||navigator.maxTouchPoints>0;
-  // Call getUserMedia immediately inside the user gesture
-  navigator.mediaDevices.getUserMedia({
-    audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},
-    video:false
-  }).then(stream=>{
-    voice.localStream=stream;
-    voice.joined=true;voice.muted=false;voice.deafened=false;
-    publishVoiceState();
-    updateVoiceUI();
+  const finishJoin=(stream)=>{
+    voice.localStream=stream||null;
+    voice.joined=true;voice.listenOnly=!stream;voice.muted=!stream;voice.deafened=false;
+    publishVoiceState();updateVoiceUI();syncVoicePeers();clearInterval(voice.hb);voice.hb=setInterval(publishVoiceState,10000);
     $('#voicePanel').classList.add('show');
     $('#vShare').style.display=isTouch?'none':'';
-    postSystem(st.me.name+' joined voice');
-  }).catch(e=>{
-    const msg=e&&e.name==='NotAllowedError'
-      ?'Microphone permission was blocked. On iPhone: Settings → Safari → Microphone, or tap the aA icon in the address bar → Website Settings.'
-      :(e&&e.name==='NotFoundError'?'No microphone found.':'Could not access the microphone ('+(e&&e.name||'error')+').');
-    alert(msg);
-  });
+    postSystem(st.me.name+(stream?' joined voice':' joined voice (listen-only)'));
+  };
+  if(!useMic){finishJoin(null);return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    if(window.confirm('Microphone access is unavailable. Join listen-only instead?'))finishJoin(null);
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})
+    .then(finishJoin)
+    .catch(e=>{
+      const msg=e&&e.name==='NotAllowedError'?'Microphone permission was blocked.':(e&&e.name==='NotFoundError'?'No microphone found.':'Could not access the microphone.');
+      if(window.confirm(msg+'\n\nJoin listen-only instead?'))finishJoin(null);
+    });
+}
+function closeVoicePeer(peerId){
+  const pc=voice.peers.get(peerId);if(pc){try{pc.close()}catch(e){}voice.peers.delete(peerId)}
+  const audio=$('#remote-audio-'+peerId);if(audio)audio.remove();
+  const ref=voice.signalRefs.get(peerId);if(ref){ref.off();voice.signalRefs.delete(peerId)}
+}
+function sendVoiceSignal(peerId,payload){if(st.db&&st.me)st.db.ref('voiceSignals/'+peerId+'/'+st.me.id).push({...payload,from:st.me.id,ts:Date.now()})}
+function setupVoicePeer(peerId,initiator){
+  if(voice.peers.has(peerId)||!voice.joined||!st.db)return;
+  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});voice.peers.set(peerId,pc);
+  if(voice.localStream)voice.localStream.getTracks().forEach(t=>pc.addTrack(t,voice.localStream));else pc.addTransceiver('audio',{direction:'recvonly'});
+  pc.onicecandidate=e=>{if(e.candidate)sendVoiceSignal(peerId,{type:'candidate',candidate:e.candidate.toJSON()})};
+  pc.ontrack=e=>{let audio=$('#remote-audio-'+peerId);if(!audio){audio=mk('audio');audio.id='remote-audio-'+peerId;audio.autoplay=true;audio.playsInline=true;audio.style.display='none';document.body.appendChild(audio)}audio.srcObject=e.streams[0];audio.muted=voice.deafened;audio.play().catch(()=>{})};
+  pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState)&&pc.connectionState!=='disconnected')closeVoicePeer(peerId)};
+  const sig=st.db.ref('voiceSignals/'+st.me.id+'/'+peerId);voice.signalRefs.set(peerId,sig);
+  sig.on('child_added',async snap=>{const data=snap.val();if(!data)return;try{
+    if(data.type==='offer'){await pc.setRemoteDescription(new RTCSessionDescription(data.description));for(const c of (pc.__pendingCandidates||[]))await pc.addIceCandidate(new RTCIceCandidate(c));pc.__pendingCandidates=[];const answer=await pc.createAnswer();await pc.setLocalDescription(answer);sendVoiceSignal(peerId,{type:'answer',description:{type:answer.type,sdp:answer.sdp}})}
+    else if(data.type==='answer'&&pc.signalingState==='have-local-offer'){await pc.setRemoteDescription(new RTCSessionDescription(data.description));for(const c of (pc.__pendingCandidates||[]))await pc.addIceCandidate(new RTCIceCandidate(c));pc.__pendingCandidates=[]}
+    else if(data.type==='candidate'&&data.candidate){if(pc.remoteDescription)await pc.addIceCandidate(new RTCIceCandidate(data.candidate));else{pc.__pendingCandidates=pc.__pendingCandidates||[];pc.__pendingCandidates.push(data.candidate)}}
+  }catch(err){console.warn('Voice signal error',err)} });
+  if(initiator){(async()=>{try{const offer=await pc.createOffer();await pc.setLocalDescription(offer);sendVoiceSignal(peerId,{type:'offer',description:{type:offer.type,sdp:offer.sdp}})}catch(e){console.warn('Voice offer failed',e)}})()}
+}
+function syncVoicePeers(){
+  if(!voice.joined||!st.me||!st.db)return;
+  st.voice.forEach((v,id)=>{if(id===st.me.id||!v||Date.now()-(v.ts||0)>25000)return;if(st.me.id<id)setupVoicePeer(id,true);else if(!voice.peers.has(id))setupVoicePeer(id,false)});
 }
 function leaveVoice(){
   if(voice.localStream){voice.localStream.getTracks().forEach(t=>t.stop());voice.localStream=null}
   if(voice.screenStream){voice.screenStream.getTracks().forEach(t=>t.stop());voice.screenStream=null}
   const vid=$('#vLocal');if(vid.srcObject){vid.srcObject=null}
-  const was=voice.joined;
-  voice.joined=false;voice.cam=false;voice.sharing=false;voice.muted=false;voice.deafened=false;
+  const was=voice.joined;clearInterval(voice.hb);voice.hb=null;
+  [...voice.peers.keys()].forEach(id=>{closeVoicePeer(id);if(st.db&&st.me)st.db.ref('voiceSignals/'+id+'/'+st.me.id).remove()});if(st.db&&st.me)st.db.ref('voiceSignals/'+st.me.id).remove();
+  voice.joined=false;voice.listenOnly=false;voice.cam=false;voice.sharing=false;voice.muted=false;voice.deafened=false;
   if(st.db&&st.me)st.db.ref('voice/'+st.me.id).remove();
   updateVoiceUI();
   $('#voicePanel').classList.remove('show');
@@ -1850,7 +1947,7 @@ function publishVoiceState(){
   if(!st.db||!st.me||!voice.joined)return;
   st.db.ref('voice/'+st.me.id).set({
     name:st.me.name,color:st.me.color,pfp:st.me.pfp||null,
-    muted:voice.muted,deafened:voice.deafened,cam:voice.cam,sharing:voice.sharing,
+    muted:voice.muted,deafened:voice.deafened,listenOnly:!!voice.listenOnly,cam:voice.cam,sharing:voice.sharing,
     ts:Date.now()
   });
 }
@@ -1865,6 +1962,7 @@ function toggleDeaf(){
   voice.deafened=!voice.deafened;
   // Deafen also mutes outgoing for realism
   if(voice.deafened){voice.muted=true;if(voice.localStream)voice.localStream.getAudioTracks().forEach(t=>t.enabled=false)}
+  document.querySelectorAll('audio[id^="remote-audio-"]').forEach(a=>a.muted=voice.deafened);
   publishVoiceState();updateVoiceUI();
 }
 async function toggleCam(){
@@ -1905,7 +2003,11 @@ async function accountDB(){
   if(!st.fbApp){
     st.fbApp=firebase.initializeApp(FB,'catroom');
     st.db=firebase.database(st.fbApp);
+    st.auth=firebase.auth(st.fbApp);
   }
+  // Passwordless Firebase identity runs silently in the background. The visible
+  // Catroom login remains username + password; no email address is requested.
+  if(!st.auth.currentUser)await st.auth.signInAnonymously();
   return st.db;
 }
 async function derivePassword(password,salt){
@@ -1934,7 +2036,7 @@ async function inspectAccountName(){
       $('#obPass').autocomplete='new-password';
     }
   }catch(e){
-    if(token===accountCheckToken)$('#obAuthStatus').textContent='Could not check accounts. Check the connection and try again.';
+    if(token===accountCheckToken)$('#obAuthStatus').textContent='Could not connect. Enable Anonymous sign-in in Firebase Authentication, then try again.';
   }
 }
 async function authenticateName(name,password,confirmation){
@@ -2028,6 +2130,11 @@ function boot(){
 
   // Voice controls — keep handler direct so mobile permission prompt works
   $('#voiceBtn').onclick=()=>joinVoice();
+  $('#publicRoomBtn').onclick=()=>selectRoom({id:'public',type:'public',name:'Public chat'});
+  $('#voiceRoomBtn').onclick=()=>joinVoice();
+  $('#newDm').onclick=$('#newDmText').onclick=()=>createConversation('dm');
+  $('#newGroup').onclick=()=>createConversation('group');
+  $('#sideSettings').onclick=()=>$('#btnSet').click();
   $('#vMute').onclick=toggleMute;
   $('#vDeaf').onclick=toggleDeaf;
   $('#vCam').onclick=toggleCam;
@@ -2040,6 +2147,7 @@ function start(){
   renderAll();
   // Force bottom immediately
   requestAnimationFrame(()=>{const l=$('#msgs');if(l)l.scrollTop=l.scrollHeight});
+  renderSidebar();
   startFirebase().catch(()=>setStatus('off','failed'));
   // Request notification permission for @mentions
   try{if(Notification.permission==='default')Notification.requestPermission()}catch(e){}
