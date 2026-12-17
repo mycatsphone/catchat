@@ -402,6 +402,22 @@ header{
   max-width:90%;text-align:center;line-height:1.4;
 }
 
+/* Catroom themed action dialogs */
+#catroomDialog{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:18px;background:rgba(4,4,12,.78);backdrop-filter:blur(14px)}
+#catroomDialog.show{display:grid}
+#catroomDialog .cd-card{width:min(440px,100%);max-height:min(78dvh,620px);overflow:auto;background:linear-gradient(155deg,#211a32,#100e1b 78%);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;box-shadow:0 30px 90px -25px #000,0 0 45px -25px rgba(124,108,255,.5);animation:cdIn .18s ease-out}
+@keyframes cdIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+#catroomDialog .cd-title{font:700 18px 'Space Grotesk';margin-bottom:5px}
+#catroomDialog .cd-desc{font-size:12px;line-height:1.5;color:var(--dim);margin-bottom:15px}
+#catroomDialog .cd-input{width:100%;background:rgba(255,255,255,.055);border:1px solid var(--line2);border-radius:11px;color:var(--txt);font:inherit;padding:11px 12px;outline:none;margin:5px 0 10px}
+#catroomDialog .cd-input:focus{border-color:var(--a1);box-shadow:0 0 0 3px rgba(124,108,255,.14)}
+#catroomDialog .cd-groups{display:flex;flex-direction:column;gap:7px;max-height:290px;overflow:auto}
+#catroomDialog .cd-group{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:11px;cursor:pointer}
+#catroomDialog .cd-group:hover{background:rgba(124,108,255,.1)}
+#catroomDialog .cd-group input{accent-color:var(--a1);width:16px;height:16px}
+#catroomDialog .cd-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+#catroomDialog .cd-actions button{min-width:92px}
+#profileModal .pactions .profile-main-action{background:linear-gradient(135deg,var(--a1),#5b4de0);border-color:transparent;color:white}
 /* Profile card */
 #profileModal{
   position:fixed;inset:0;z-index:70;display:none;place-items:center;
@@ -961,6 +977,8 @@ footer{
     </div>
   </div>
 
+  <div id="catroomDialog" aria-hidden="true"><div class="cd-card" role="dialog" aria-modal="true" aria-labelledby="cdTitle"><div class="cd-title" id="cdTitle"></div><div class="cd-desc" id="cdDesc"></div><div id="cdBody"></div><div class="cd-actions"><button class="sbtn" id="cdCancel">Cancel</button><button class="sbtn profile-main-action" id="cdConfirm">Continue</button></div></div></div>
+
   <div id="lb"><img id="lbImg" alt=""></div>
 
   <!-- Discord-style Voice Channel panel -->
@@ -1091,19 +1109,69 @@ function renderSidebar(){
   draw('#dmRooms',mine.filter(r=>r.type==='dm'));draw('#groupRooms',mine.filter(r=>r.type==='group'));
   $('#adminRoomsWrap').hidden=!isAdmin();if(isAdmin())draw('#adminRooms', [...st.roomIndex.values()].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)));
 }
-async function createConversation(type){
-  if(!st.db)return alert('Connect to Catroom first.');
-  const raw=prompt(type==='dm'?'Enter the exact username to message:':'Enter usernames for the group, separated by commas:');if(!raw)return;
-  const names=[...new Set(raw.split(',').map(x=>x.trim()).filter(Boolean))];if(!names.length)return;
-  const members={[st.me.id]:true},memberNames={[st.me.id]:st.me.name};
-  for(const name of names){const snap=await st.db.ref('accounts/'+accountKey(name)).once('value');if(!snap.exists())return alert('Could not find username: '+name);const rec=snap.val(),profile=rec.profile||{};if(!profile.uid)return alert(name+' needs to sign in once before you can add them.');members[profile.uid]=true;memberNames[profile.uid]=name;}
-  const ids=Object.keys(members);if(type==='dm'&&ids.length!==2)return alert('A direct message needs one other person.');
-  if(type==='dm'){
-    const existing=[...st.roomIndex.values()].find(r=>r.type==='dm'&&Object.keys(r.members||{}).length===2&&ids.every(id=>r.members[id]));
-    if(existing){selectRoom(existing);return}
+function showCatroomDialog({title,description='',confirm='Continue',build}){
+  return new Promise(resolve=>{
+    const modal=$('#catroomDialog'),body=$('#cdBody');
+    $('#cdTitle').textContent=title;$('#cdDesc').textContent=description;body.innerHTML='';
+    const result=build?build(body):()=>true;
+    let done=false;
+    const finish=value=>{if(done)return;done=true;modal.classList.remove('show');modal.setAttribute('aria-hidden','true');$('#cdCancel').onclick=null;$('#cdConfirm').onclick=null;modal.onclick=null;document.removeEventListener('keydown',key);resolve(value)};
+    $('#cdConfirm').textContent=confirm;$('#cdCancel').onclick=()=>finish(null);$('#cdConfirm').onclick=()=>finish(result());
+    modal.onclick=e=>{if(e.target===modal)finish(null)};
+    const key=e=>{if(e.key==='Escape')finish(null);if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('#cdConfirm').click()}};
+    document.addEventListener('keydown',key);modal.classList.add('show');modal.setAttribute('aria-hidden','false');
+    const first=body.querySelector('input');if(first)first.focus();
+  });
+}
+async function openDmWith(uid,name){
+  if(!st.db||!uid||uid===st.me.id){if(uid===st.me.id)toast('That is your own profile.');return null}
+  const ids=[st.me.id,uid];
+  const existing=[...st.roomIndex.values()].find(r=>r.type==='dm'&&Object.keys(r.members||{}).length===2&&ids.every(id=>r.members&&r.members[id]));
+  if(existing){selectRoom(existing);return existing}
+  const members={[st.me.id]:true,[uid]:true},memberNames={[st.me.id]:st.me.name,[uid]:name||'Member'};
+  const ref=st.db.ref('conversations').push();
+  const room={id:ref.key,type:'dm',name:name||'Direct message',createdBy:st.me.id,createdAt:Date.now(),members,memberNames};
+  await ref.set(room);st.roomIndex.set(room.id,room);renderSidebar();selectRoom(room);return room;
+}
+async function addUserToGroups(uid,name){
+  if(!st.db||!uid||uid===st.me.id)return;
+  const groups=[...st.roomIndex.values()].filter(r=>r.type==='group'&&r.members&&r.members[st.me.id]);
+  if(!groups.length){toast('You have no group chats yet.');return}
+  const chosen=await showCatroomDialog({title:'Add to a group chat',description:'Choose one or more of your existing group chats to add '+(name||'this person')+' to.',confirm:'Add to selected groups',build:body=>{
+    const list=document.createElement('div');list.className='cd-groups';
+    groups.forEach(r=>{const label=document.createElement('label');label.className='cd-group';const cb=document.createElement('input');cb.type='checkbox';cb.value=r.id;const text=document.createElement('span');text.textContent=r.name||'Group chat';const count=document.createElement('small');count.style.cssText='margin-left:auto;color:var(--dim)';count.textContent=Object.keys(r.members||{}).length+' members';label.append(cb,text,count);list.appendChild(label)});
+    body.appendChild(list);return()=>[...list.querySelectorAll('input:checked')].map(x=>x.value);
+  }});
+  if(!chosen||!chosen.length)return;
+  let added=0;
+  for(const id of chosen){const room=st.roomIndex.get(id);if(!room)continue;if(room.members&&room.members[uid])continue;
+    room.members=room.members||{};room.memberNames=room.memberNames||{};room.members[uid]=true;room.memberNames[uid]=name||'Member';
+    await st.db.ref('conversations/'+id).set(room);st.roomIndex.set(id,room);added++;
   }
-  const name=type==='dm'?names[0]:(prompt('Name this group chat:','The group')||'Group chat').trim();
-  const ref=st.db.ref('conversations').push();const room={id:ref.key,type,name:name||'Group chat',createdBy:st.me.id,createdAt:Date.now(),members,memberNames};
+  renderSidebar();toast(added?('Added '+(name||'member')+' to '+added+' group'+(added===1?'':'s')+'.'):'Already in the selected groups.');
+}
+async function createConversation(type){
+  if(!st.db){toast('Connect to Catroom first.');return}
+  const form=await showCatroomDialog({title:type==='dm'?'Start a direct message':'Create a group chat',description:type==='dm'?'Enter the exact username of the friend you want to message.':'Add friends by their exact usernames, separated by commas.',confirm:type==='dm'?'Find friend':'Continue',build:body=>{
+    const input=document.createElement('input');input.className='cd-input';input.placeholder=type==='dm'?'Friend username':'friend1, friend2, friend3';input.maxLength=220;body.appendChild(input);
+    return()=>input.value.trim();
+  }});
+  if(!form)return;
+  const names=[...new Set(form.split(',').map(x=>x.trim()).filter(Boolean))];if(!names.length)return;
+  const members={[st.me.id]:true},memberNames={[st.me.id]:st.me.name};
+  for(const name of names){
+    const snap=await st.db.ref('accounts/'+accountKey(name)).once('value');
+    if(!snap.exists()){toast('Could not find username: '+name);return}
+    const profile=(snap.val().profile)||{};if(!profile.uid){toast(name+' needs to sign in once before you can add them.');return}
+    members[profile.uid]=true;memberNames[profile.uid]=name;
+  }
+  const ids=Object.keys(members);if(type==='dm'&&ids.length!==2){toast('A direct message needs one other person.');return}
+  if(type==='dm'){await openDmWith(ids.find(id=>id!==st.me.id),names[0]);return}
+  const groupName=await showCatroomDialog({title:'Name your group',description:'Choose a name everyone will recognize.',confirm:'Create group',build:body=>{
+    const input=document.createElement('input');input.className='cd-input';input.placeholder='The group';input.value='The group';input.maxLength=36;body.appendChild(input);return()=>input.value.trim()||'Group chat';
+  }});
+  if(!groupName)return;
+  const ref=st.db.ref('conversations').push();const room={id:ref.key,type:'group',name:groupName,createdBy:st.me.id,createdAt:Date.now(),members,memberNames};
   await ref.set(room);st.roomIndex.set(room.id,room);renderSidebar();selectRoom(room);
 }
 
@@ -1736,6 +1804,10 @@ async function openProfile(uid,name){
     gal.appendChild(im);
   });
   const acts=$('#profActions');acts.innerHTML='';
+  if(uid&&uid!==st.me.id){
+    const dm=mk('button','sbtn profile-main-action','Message');dm.onclick=async()=>{ $('#profileModal').classList.remove('show');await openDmWith(uid,prof.name);};acts.appendChild(dm);
+    const add=mk('button','sbtn','Add to group chat');add.onclick=()=>{ $('#profileModal').classList.remove('show');addUserToGroups(uid,prof.name);};acts.appendChild(add);
+  }
   if(isAdmin()&&uid!==st.me.id){
     const mkBtn=(label,fn)=>{const b=mk('button','sbtn',label);b.onclick=fn;acts.appendChild(b)};
     mkBtn('Mute 10m',()=>{muteUserFor({uid,name:prof.name},10);$('#profileModal').classList.remove('show')});
